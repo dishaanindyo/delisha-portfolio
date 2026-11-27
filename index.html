@@ -136,6 +136,16 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 @media (max-width:700px){.soon li{grid-template-columns:84px minmax(0,1fr)}.soon .docs{grid-column:1/-1;justify-content:flex-start}.cal b{font-size:24px}}
 
 .docs:empty{display:none}
+.cur{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--edge);color:#fff;border-radius:99px;padding:3px 10px 3px 12px;font-size:12px;letter-spacing:.01em}
+:root[data-theme=dark] .cur{background:#fff;color:#1b1745}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cur{background:#fff;color:#1b1745}}
+.soon .cur{margin-bottom:4px}
+.stars{display:inline-flex;gap:1px}.stars svg{width:14px;height:14px;fill:#ffc53d}
+.evlink{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .25s}
+.evlink:hover,.evlink:focus-visible{background-size:100% 2px;outline:none}
+.evlink .arr{font-size:.75em;margin-left:5px;color:var(--blue);display:inline-block;transition:transform .2s}
+.evlink:hover .arr{transform:translate(2px,-2px)}
+
 .res{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
 .res li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .medal{display:inline-block;font-size:13px;font-weight:800;padding:3px 12px;border-radius:99px;background:var(--c);color:#1b1745;border:2px solid var(--edge);white-space:nowrap}
@@ -257,9 +267,9 @@ const PROFIL = {
 
 /* Backup copy of the sheet (27 Nov 2026), used when the live sheet cannot be reached. */
 const BACKUP_CSV = `No.,Event Name,Event Abbreviation,Event Organizer (EO),Start Date,End Date,Level,Subject,Medals,Decree on Medalists,Certificate of Participation,Certificate of Achievement,Curation Status,Proof of Curation Application,Official Publication by the EO,Official Winner Announcement,Award Presentation Video/School Confirmation Letter,Event Guidelines,Event Documentation Showing Facilities and Infrastructure
-1,Indonesian Student Olympiad 2026,ISO 2026,LKP Astikom & Deehati Global Loop,17-Oct-26,18-Oct-26,National,Bahasa Inggris,Silver,https://drive.google.com/file/d/1hrgMrwMwYjdliXvTtUF8uCUyX4pAnHZZ/view?usp=sharing,https://drive.google.com/file/d/1-tLaLSxzJbN8ien48tEPkLr_SeDX2cVE/view?usp=drive_link,-,In progress,-,Instagram,PEMENANG ISO 2026 - Google Drive,-,https://drive.google.com/file/d/1Nbaf34gLQItDvUvQ_evB-KD8A7l47hcm/view?usp=drive_link,-
-2,Indonesian Student Olympiad 2026,ISO 2026,LKP Astikom & Deehati Global Loop,17-Oct-26,18-Oct-26,National,IPA,Gold,https://drive.google.com/file/d/1hrgMrwMwYjdliXvTtUF8uCUyX4pAnHZZ/view?usp=sharing,https://drive.google.com/file/d/1-tLaLSxzJbN8ien48tEPkLr_SeDX2cVE/view?usp=drive_link,https://drive.google.com/file/d/1Z3Ka3lcmtD4Z4t7cxqbY2aqNCeFKja48/view?usp=drive_link,In progress,-,Instagram,PEMENANG ISO 2026 - Google Drive,-,https://drive.google.com/file/d/1Nbaf34gLQItDvUvQ_evB-KD8A7l47hcm/view?usp=drive_link,-
-3,Indonesian Student Olympiad 2026,ISO 2026,LKP Astikom & Deehati Global Loop,17-Oct-26,18-Oct-26,National,PPKN,Bronze,https://drive.google.com/file/d/1hrgMrwMwYjdliXvTtUF8uCUyX4pAnHZZ/view?usp=sharing,https://drive.google.com/file/d/1-tLaLSxzJbN8ien48tEPkLr_SeDX2cVE/view?usp=drive_link,-,In progress,-,Instagram,PEMENANG ISO 2026 - Google Drive,-,https://drive.google.com/file/d/1Nbaf34gLQItDvUvQ_evB-KD8A7l47hcm/view?usp=drive_link,-
+1,Indonesian Student Olympiad 2026,ISO 2026,LKP Astikom & Deehati Global Loop,17-Oct-26,18-Oct-26,National,Bahasa Inggris,Silver,https://drive.google.com/file/d/1hrgMrwMwYjdliXvTtUF8uCUyX4pAnHZZ/view?usp=sharing,https://drive.google.com/file/d/1-tLaLSxzJbN8ien48tEPkLr_SeDX2cVE/view?usp=drive_link,-,In progress,-,https://www.instagram.com/p/DdVUjqMIHgO/,PEMENANG ISO 2026 - Google Drive,-,https://drive.google.com/file/d/1Nbaf34gLQItDvUvQ_evB-KD8A7l47hcm/view?usp=drive_link,-
+2,Indonesian Student Olympiad 2026,ISO 2026,LKP Astikom & Deehati Global Loop,17-Oct-26,18-Oct-26,National,IPA,Gold,https://drive.google.com/file/d/1hrgMrwMwYjdliXvTtUF8uCUyX4pAnHZZ/view?usp=sharing,https://drive.google.com/file/d/1-tLaLSxzJbN8ien48tEPkLr_SeDX2cVE/view?usp=drive_link,https://drive.google.com/file/d/1Z3Ka3lcmtD4Z4t7cxqbY2aqNCeFKja48/view?usp=drive_link,In progress,-,https://www.instagram.com/p/DdVUjqMIHgO/,PEMENANG ISO 2026 - Google Drive,-,https://drive.google.com/file/d/1Nbaf34gLQItDvUvQ_evB-KD8A7l47hcm/view?usp=drive_link,-
+3,Indonesian Student Olympiad 2026,ISO 2026,LKP Astikom & Deehati Global Loop,17-Oct-26,18-Oct-26,National,PPKN,Bronze,https://drive.google.com/file/d/1hrgMrwMwYjdliXvTtUF8uCUyX4pAnHZZ/view?usp=sharing,https://drive.google.com/file/d/1-tLaLSxzJbN8ien48tEPkLr_SeDX2cVE/view?usp=drive_link,-,In progress,-,https://www.instagram.com/p/DdVUjqMIHgO/,PEMENANG ISO 2026 - Google Drive,-,https://drive.google.com/file/d/1Nbaf34gLQItDvUvQ_evB-KD8A7l47hcm/view?usp=drive_link,-
 ,Kompetisi Matematika dan Ilmu Pengetahuan Nasional 2026,Kompas Nasional 2026,CV Braindicator Indonesia,18-Oct-26,18-Oct-26
 ,Kompetisi Sumpah Pemuda Tahun 2026,KSP 2026,LKP Astikom & Deehati Global Loop,24-Oct-26,25-Oct-26
 ,Olimpiade Sains Pemuda Indonesia 2026,OSPI 2026,Pusat Kejuaraan Sains Nasional (PUSKANAS),25-Oct-26,25-Oct-26
@@ -297,7 +307,7 @@ const medalInfo = m => { const x = String(m).toLowerCase();
   if (/pending|menunggu|waiting/.test(x)) return {rank:8, col:"#d9d6f0"};
   if (x) return {rank:5, col:"#ff8fc8"};
   return {rank:9, col:"#d9d6f0"}; };
-const DOCS = [["sk","Medalist decree"],["peserta","Participation certificate"],["pemenang","Official winners list"],["publikasi","Official post"],["video","Award video / school letter"],["juknis","Guidelines"],["dokumentasi","Event photos"]];
+const DOCS = [["sk","Medalist decree"],["peserta","Participation certificate"],["pemenang","Official winners list"],["video","Award video / school letter"],["juknis","Guidelines"],["dokumentasi","Event photos"]];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https:\/\/[^\s"<>]+$/.test(u||"") ? u : "";
 const driveId = url => { const m = String(url||"").match(/\/(?:file\/d|folders|d)\/([\w-]{10,})|[?&]id=([\w-]{10,})/); return m ? (m[1]||m[2]) : ""; };
@@ -342,7 +352,7 @@ const fromSheet = rows => {
     mapel:col("subject","mata pelajaran"), medal:col("medal","peringkat"), sk:col("decree","sk pemenang"),
     peserta:col("certificate of participation","sertifikat peserta"), cert:col("certificate of achievement","piagam"),
     publikasi:col("official publication","publikasi"), pemenang:col("official winner","tautan daftar pemenang"),
-    video:col("award presentation","video"), juknis:col("event guidelines","pedoman"), dokumentasi:col("event documentation","dokumentasi"),
+    video:col("award presentation","video"), kurasi:col("curation status","status kurasi"), juknis:col("event guidelines","pedoman"), dokumentasi:col("event documentation","dokumentasi"),
     folder:col("folder")};
   const g = (r,k) => C[k] >= 0 ? String(r[C[k]] ?? "").trim() : "";
   const map = new Map();
@@ -350,16 +360,31 @@ const fromSheet = rows => {
     const nama = g(r,"nama"), mulai = toISO(g(r,"mulai")); if (!nama || !mulai) return;
     const key = (g(r,"short") || nama) + "|" + mulai;
     let e = map.get(key);
-    if (!e) { e = {i, short:g(r,"short") || nama, nama, org:g(r,"org"), mulai, selesai:toISO(g(r,"selesai")) || mulai, level:g(r,"level"), results:[], docs:{}, folder:""}; map.set(key, e); }
+    if (!e) { e = {kurasi:null, i, short:g(r,"short") || nama, nama, org:g(r,"org"), mulai, selesai:toISO(g(r,"selesai")) || mulai, level:g(r,"level"), results:[], docs:{}, folder:""}; map.set(key, e); }
     if (!e.level) e.level = g(r,"level");
+    const kv = kurasiLevel(g(r,"kurasi")); if (kv !== null && (e.kurasi === null || kv > e.kurasi)) e.kurasi = kv;
     DOCS.forEach(([k]) => { const v = docVal(g(r,k)); if (v && (!e.docs[k] || (safeUrl(v) && !safeUrl(e.docs[k])))) e.docs[k] = v; });
     const f = docVal(g(r,"folder")); if (safeUrl(f)) e.folder = f;
+    const pub = docVal(g(r,"publikasi")); if (safeUrl(pub) && !e.docs.publikasi) e.docs.publikasi = pub;
     const mapel = g(r,"mapel"), medal = g(r,"medal"), cert = docVal(g(r,"cert"));
     if (mapel || medal || cert) e.results.push({mapel, medal, cert});
   });
   return [...map.values()].map(e => { e.results.sort((a,b) => medalInfo(a.medal).rank - medalInfo(b.medal).rank);
     e.best = e.results.reduce((b,x) => medalInfo(x.medal).rank < medalInfo(b).rank ? x.medal : b, ""); return e; });
 };
+
+// Curation: "Curated" or 0 → curated with no stars; 1–5 (or ★★★) → that many stars; empty, "-", "in progress", "belum" → hidden.
+const kurasiLevel = v => { const x = String(v||"").trim().toLowerCase();
+  if (!x || x === "-" || /belum|not|progress|proses|pending|tidak|waiting|menunggu|submitted|diajukan/.test(x)) return null;
+  const st = (x.match(/[★⭐]/g) || []).length; if (st) return Math.min(st,5);
+  const n = x.match(/(^|[^\d])([0-5])([^\d]|$)/); if (n) return +n[2];
+  if (/curat|kurasi|yes|^ya$|✓|✔/.test(x)) return 0;
+  return null; };
+const starSvg = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 1 5.5L10 14.6l-5.1 2.6 1-5.5-4-4 5.6-.8z"/></svg>`;
+const curBadge = a => a.kurasi === null ? "" :
+  `<span class="cur" title="Curated${a.kurasi ? `, ${a.kurasi} star${a.kurasi>1?"s":""}` : ""}"><b>Curated</b>${a.kurasi ? `<span class="stars" aria-label="${a.kurasi} out of 5 stars">${starSvg.repeat(a.kurasi)}</span>` : ""}</span>`;
+const nameLink = (a, inner) => { const u = safeUrl(a.docs.publikasi);
+  return u ? `<a class="evlink" href="${esc(u)}" target="_blank" rel="noopener" title="Open the organiser's official post">${inner}<span class="arr" aria-hidden="true">↗</span></a>` : inner; };
 
 /* ---------- drawing the page ---------- */
 const crown = `<svg class="crown" viewBox="0 0 48 40" aria-hidden="true"><path d="M4 12l10 9 10-17 10 17 10-9-4 24H8z" fill="#ffc53d" stroke="#1b1745" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="26" r="3.5" fill="#ff6b5b"/></svg>`;
@@ -391,7 +416,8 @@ const draw = () => {
     return `<article class="card" style="--c:${medalInfo(a.best).col};--r:${TILT[i%TILT.length]}deg">
       <div class="thumb"><span class="rank">${esc(badge(a))}</span><span class="big-short">${abs?crown:""}${esc(a.short)}</span></div>
       <div class="body">
-        <h3>${esc(a.nama)}</h3>
+        ${curBadge(a)}
+        <h3>${nameLink(a, esc(a.nama))}</h3>
         <div class="meta"><span>${esc(range(a.mulai,a.selesai))}</span>${a.level ? `<span>${esc(a.level)} level</span>` : ""}</div>
         <div class="meta"><span style="white-space:normal">${esc(a.org)}</span></div>
         ${resultRows(a)}
@@ -416,7 +442,7 @@ const render = data => {
     const x = pd(a.mulai), days = Math.round((new Date(a.mulai+"T00:00:00") - new Date(today+"T00:00:00"))/864e5);
     return `<li>
       <div class="cal" style="--c:${PAL[i%PAL.length]}"><b>${x.d}</b><span>${MON[x.m-1]} ${x.y}</span></div>
-      <div><h3>${esc(a.short)} <small style="font-weight:600;color:var(--soft);font-size:14px">· ${esc(a.nama)}</small></h3>
+      <div>${curBadge(a)}<h3>${nameLink(a, `${esc(a.short)} <small style="font-weight:600;color:var(--soft);font-size:14px">· ${esc(a.nama)}</small>`)}</h3>
         <p>${esc(a.org)} · ${esc(range(a.mulai,a.selesai))}</p>
         <span class="days">${days === 1 ? "Tomorrow!" : `in ${days} days`}</span></div>
       <div class="docs">${docPills(a.docs)}</div></li>`;
