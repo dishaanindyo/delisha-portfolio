@@ -66,7 +66,7 @@ nav ul a:hover,nav ul a:focus-visible{background:var(--gold);color:var(--blue2);
 .btn.ghost{background:#fff;color:var(--blue2)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
-/* achievement shelf */
+/* hall of shine */
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .head h2,.drive h2{font-size:clamp(32px,4.4vw,48px);display:inline-block;position:relative}
 .head h2::after,.drive h2::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M2 8 Q12 1 22 8 T42 8 T62 8 T82 8 T102 8 T118 8' fill='none' stroke='%23ff6b5b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") left/auto 100% repeat-x}
@@ -202,10 +202,10 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 <main>
 <section class="band" id="achievements"><div class="wrap">
   <div class="head">
-    <div><h2>Achievement shelf</h2><p>Every olympiad Delisha has competed in, with her medals, certificates and the official results.</p></div>
+    <div><h2>Hall of Shine</h2><p>Every competition Delisha has taken part in, with her medals, certificates and the official results.</p></div>
   </div>
   <div class="tools">
-    <input id="q" type="search" placeholder="Search olympiads, organisers or subjects…" aria-label="Search achievements">
+    <input id="q" type="search" placeholder="Search competitions, organisers or subjects…" aria-label="Search achievements">
     <select id="tahun" aria-label="Filter by subject"></select>
     <select id="urut" aria-label="Sort">
       <option value="baru">Newest first</option>
@@ -218,14 +218,14 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 </div></section>
 
 <section class="band" id="upcoming" style="padding-top:0"><div class="wrap">
-  <div class="head"><div><h2>Coming up next</h2><p>Olympiads Delisha has signed up for. Wish her luck!</p></div></div>
+  <div class="head"><div><h2>Coming up next</h2><p>Competitions Delisha has signed up for. Wish her luck!</p></div></div>
   <ol class="soon" id="soon"></ol>
 </div></section>
 
 <section class="band drive" id="documents"><svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C120 80 240 0 360 40 S600 80 720 40 960 0 1080 40 1320 80 1440 40 V80 H0Z" fill="var(--bg)"/></svg><div class="wrap box">
   <div>
     <h2>All documents in Google Drive</h2>
-    <p>All of Delisha's award certificates, participation certificates and winner announcements are kept in one Google Drive folder, sorted by olympiad. Anything added there shows up here straight away.</p>
+    <p>All of Delisha's award certificates, participation certificates and winner announcements are kept in one Google Drive folder, sorted by competition. Anything added there shows up here straight away.</p>
     <div class="cta"><a class="btn gold" id="driveBtn" href="#" rel="noopener" target="_blank">Open folder in Google Drive</a></div>
   </div>
   <div class="frame" id="frame"></div>
@@ -246,8 +246,8 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
    ========================================================= */
 const PROFIL = {
   nama: "Delisha",
-  namaLengkap: "Delisha Qairina Anindyo",
-  bio: "An elementary school student at SDI Annajah Petukangan who loves a good challenge in science, languages and civics. Here is every olympiad she has taken on.",
+  namaLengkap: "Delisha Q. Anindyo",
+  bio: "A cheerful girl who never gives up on becoming the best version of herself. Here are the achievements she has reached, by God's grace, along her lifelong learning journey.",
   // Link to the main "OLIMPIADE DELISHA" folder in Google Drive (Share → "Anyone with the link")
   folderDrive: "",
   // Google Sheets → File → Share → Publish to web → choose the sheet → "Comma-separated values (.csv)" → Publish, then paste the link here.
@@ -397,13 +397,13 @@ const draw = () => {
         ${resultRows(a)}
         <div class="docs">${f ? `<a class="doc main" href="${esc(f)}" target="_blank" rel="noopener">All documents ↗</a>` : ""}${docPills(a.docs)}</div>${pending(a.docs)}
       </div></article>`;
-  }).join("") : `<div class="empty">No matching olympiads. Try another search or filter.</div>`;
+  }).join("") : `<div class="empty">No matching competitions. Try another search or filter.</div>`;
 };
 const render = data => {
   done = data.filter(a => a.mulai <= today);
   soon = data.filter(a => a.mulai > today).sort((a,b) => a.mulai.localeCompare(b.mulai));
   const medals = done.flatMap(medalsOf);
-  $("stats").innerHTML = [[done.length,"olympiads"],[medals.length,"medals & awards"],[soon.length,"coming up"]]
+  $("stats").innerHTML = [[done.length,"competitions"],[medals.length,"medals & awards"],[soon.length,"coming up"]]
     .map(([b,s]) => `<div class="stat"><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join("");
   kategori = ["All", ...[...new Set(medals)].sort((x,y) => medalInfo(x).rank - medalInfo(y).rank)];
   if (done.some(a => !medalsOf(a).length)) kategori.push("Results coming soon");
@@ -420,7 +420,7 @@ const render = data => {
         <p>${esc(a.org)} · ${esc(range(a.mulai,a.selesai))}</p>
         <span class="days">${days === 1 ? "Tomorrow!" : `in ${days} days`}</span></div>
       <div class="docs">${docPills(a.docs)}</div></li>`;
-  }).join("") : `<li><div></div><div><h3>No olympiads scheduled right now</h3><p>New ones will show up here.</p></div></li>`;
+  }).join("") : `<li><div></div><div><h3>No competitions scheduled right now</h3><p>New ones will show up here.</p></div></li>`;
   drawChips(); draw();
 };
 
