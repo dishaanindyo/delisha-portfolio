@@ -134,6 +134,14 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 .soon .docs{border:0;padding:0;margin:0;justify-content:flex-end}
 .days{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;background:var(--pink);color:var(--edge);border-radius:99px;padding:2px 10px;border:2px solid var(--edge)}
 @media (max-width:700px){.soon li{grid-template-columns:84px minmax(0,1fr)}.soon .docs{grid-column:1/-1;justify-content:flex-start}.cal b{font-size:24px}}
+
+.docs:empty{display:none}
+.res{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.res li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.medal{display:inline-block;font-size:13px;font-weight:800;padding:3px 12px;border-radius:99px;background:var(--c);color:#1b1745;border:2px solid var(--edge);white-space:nowrap}
+.rs{font-weight:700;font-size:15px}
+.res .doc{min-height:30px;padding:3px 10px;font-size:12px;margin-left:auto}
+.res small{color:var(--soft);font-size:12px;font-weight:600;margin-left:auto}
 @media (max-width:860px){.hero .wrap,.drive .box{grid-template-columns:minmax(0,1fr)}.art{max-height:300px;order:-1}.frame{transform:none}}
 @media (max-width:600px){.stat b.word{font-size:17px;overflow-wrap:normal;line-height:1.7}.stats{gap:10px}.stat{padding:10px 12px}.stat small{font-size:13px}nav ul a{padding:8px 11px;font-size:14px}.card{--r:0deg!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -194,7 +202,7 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 <main>
 <section class="band" id="achievements"><div class="wrap">
   <div class="head">
-    <div><h2>Achievement shelf</h2><p>Every olympiad Delisha has competed in, with her certificates and the official results.</p></div>
+    <div><h2>Achievement shelf</h2><p>Every olympiad Delisha has competed in, with her medals, certificates and the official results.</p></div>
   </div>
   <div class="tools">
     <input id="q" type="search" placeholder="Search olympiads, organisers or subjects…" aria-label="Search achievements">
@@ -247,67 +255,49 @@ const PROFIL = {
   sheetCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRU2RPOZhzlTn4zuWXo_MqgwkV8sZkA8-WaJeWpV4Y1ovC0LO4R1lnIzwLOMkGCyaI9YgKO5ay7-U92/pub?gid=1923505661&single=true&output=csv"
 };
 
-/* Backup data, used when sheetCsv is empty or cannot be reached. */
-const L = "local", P = "progress";
-const IG = id => `https://www.instagram.com/p/${id}/`;
-const ACARA = [
-  {no:1, short:"ISO 2026", nama:"Indonesian Student Olympiad 2026", org:"LKP Astikom & Deehati Global Loop", mulai:"2026-10-17", selesai:"2026-10-18", status:"awarded", mapel:["Science"], folder:"",
-   docs:{sk:L, peserta:L, piagam:L, publikasi:IG("DdVUjqMIHgO"), pemenang:"https://drive.google.com/drive/folders/1twDJlw45csTO9VAdG2HVwJzE8imizh2i", juknis:L}},
-  {no:2, short:"Kompas Nasional 2026", nama:"Kompetisi Matematika dan Ilmu Pengetahuan Nasional 2026", org:"CV Braindicator Indonesia", mulai:"2026-10-18", selesai:"2026-10-18", status:"awarded", mapel:[], folder:"",
-   docs:{sk:L, peserta:L, piagam:L, publikasi:IG("Dd8U-KrkkGt"), pemenang:IG("DetBmtxyTNB"), juknis:"https://bit.ly/PANDUANKOMPASNASIONAL2026"}},
-  {no:3, short:"KSP 2026", nama:"Kompetisi Sumpah Pemuda 2026", org:"LKP Astikom & Deehati Global Loop", mulai:"2026-10-24", selesai:"2026-10-25", status:"absolute", mapel:[], folder:"",
-   docs:{sk:L, peserta:L, piagam:L, publikasi:IG("DdX5-syIEmI"), pemenang:"https://drive.google.com/drive/folders/1yqiAojIWgaQq514IfVnzGEeW-zj3Y9QF", juknis:L}},
-  {no:4, short:"OSPI 2026", nama:"Olimpiade Sains Pemuda Indonesia 2026", org:"Pusat Kejuaraan Sains Nasional (PUSKANAS)", mulai:"2026-10-25", selesai:"2026-10-25", status:"awarded", mapel:["Bahasa Indonesia"], folder:"",
-   docs:{sk:L, peserta:L, piagam:L, publikasi:IG("DeqkjZJk8mS"), pemenang:IG("De_DmyUDeDm"), juknis:"https://bit.ly/Panduan-OSPI-2026"}},
-  {no:5, short:"NOA 2026", nama:"National Olympiad of Academic 2026", org:"Pusat Kejuaraan Pelajar Nusantara (PUSKANTARA)", mulai:"2026-10-25", selesai:"2026-10-25", status:"awarded", mapel:[], folder:"",
-   docs:{sk:L, peserta:L, piagam:L, publikasi:IG("DelwUcPkssk"), pemenang:IG("De_AZ8ey1i9"), juknis:"https://bit.ly/PANDUANNOA2026"}},
-  {no:6, short:"OSI 52", nama:"Olimpiade Siswa Indonesia 52", org:"LKP Astikom & Deehati Global Loop", mulai:"2026-10-31", selesai:"2026-11-01", status:"awarded", mapel:["Bahasa Indonesia"], folder:"",
-   docs:{sk:L, peserta:L, piagam:L, publikasi:IG("DdvucpoIA3p"), pemenang:"https://drive.google.com/drive/folders/1WSp-aXQN8citXfGn7ng9KgB6J7A-gZDA", juknis:L}},
-  {no:7, short:"FOSIA 2026", nama:"Festival Olimpiade Santri Indonesia 2026", org:"Penyelenggara Olimpiade Nasional (PON) Indonesia", mulai:"2026-11-01", selesai:"2026-11-01", status:"awarded", mapel:[], folder:"",
-   docs:{sk:L, peserta:L, piagam:L, publikasi:IG("DejYr6pnUcf"), pemenang:IG("DfQ-R6ZM_9l"), juknis:"https://bit.ly/PANDUANFOSIA2026"}},
-  {no:8, short:"FESKONESIA 3.2", nama:"Festival Kompetisi Online Indonesia 3.2 (preliminary round)", org:"PT Pusat Prestasi Nasional", mulai:"2026-11-01", selesai:"2026-11-01", status:"proficient", mapel:["English","Science"], folder:"",
-   docs:{sk:L, peserta:L, piagam:L, publikasi:"https://olimpiade.in/feskonesia-next", pemenang:"https://olimpiade.in/hasil_pengumuman?key=MjJ8QUpfU0VDUkVUXzIwMjY"}},
-  {no:9, short:"NHC 2026", nama:"National Heroes Competition 2026", org:"Pusat Kejuaraan Sains Nasional (PUSKANAS)", mulai:"2026-11-01", selesai:"2026-11-01", status:"awarded", mapel:["Bahasa Indonesia"], folder:"",
-   docs:{sk:L, peserta:L, piagam:L, publikasi:IG("DfJJXWtjz5B"), pemenang:IG("DfRFKb4DZ6b"), juknis:"https://bit.ly/Panduan-NHC26"}},
-  {no:10, short:"NEC 2026", nama:"National Education Competition 2026", org:"LKP Astikom & Deehati Global Loop", mulai:"2026-11-07", selesai:"2026-11-08", status:"absolute", mapel:["Civics"], folder:"",
-   docs:{sk:L, peserta:L, piagam:L, publikasi:IG("DeOe6x6IDRP"), pemenang:"https://drive.google.com/drive/folders/1lFd4wauc5IFJki-xYc45w5D4EuRh8OT6", juknis:L}},
-  {no:11, short:"OSN-HP 2026", nama:"Olimpiade Siswa Nasional Hari Pahlawan 2026", org:"Yayasan Pusat Prestasi dan Pendidikan Indonesia (Yapresindo)", mulai:"2026-11-08", selesai:"2026-11-08", status:"awarded", mapel:["Science"], folder:"",
-   docs:{sk:L, peserta:L, piagam:L, publikasi:IG("De8HfjigYZf"), pemenang:IG("Dfjh4CGgZrJ"), juknis:"https://bit.ly/PANDUANOSN-HP2026"}},
-  {no:12, short:"KSI 2026", nama:"Kompetisi Siswa Indonesia 2026", org:"LKP Astikom & Deehati Global Loop", mulai:"2026-11-14", selesai:"2026-11-15", status:"absolute", mapel:["Bahasa Indonesia"], folder:"",
-   docs:{sk:L, peserta:P, piagam:L, publikasi:IG("DeThPLAIDyp"), pemenang:"https://drive.google.com/drive/folders/1m73F54AEVsQLCVEGUwNnqFhdOPiJwxlc", juknis:L}},
-  {no:13, short:"ISC 2026", nama:"Indonesian Science Competition 2026", org:"CV Braindicator Indonesia", mulai:"2026-11-15", selesai:"2026-11-15", status:"awarded", mapel:[], folder:"",
-   docs:{sk:L, peserta:L, piagam:L, publikasi:IG("DfOotNeko26"), pemenang:IG("Df1PLJiknuG"), juknis:"https://bit.ly/PANDUANISC2026"}},
-  {no:14, short:"BYO 2026", nama:"Brilliant Youth Olympiad 2026", org:"LKP Astikom & Deehati Global Loop", mulai:"2026-11-21", selesai:"2026-11-22", status:"awarded", mapel:[], folder:"",
-   docs:{sk:L, peserta:P, piagam:L, publikasi:IG("Df3b2yREsx7"), pemenang:"https://olimpiadesiswaindonesia.com/pemenang-brilliant-youth-olympiad-2026/", juknis:L}},
-  {no:15, short:"FESKONESIA 3.2 Final", nama:"Festival Kompetisi Online Indonesia 3.2 (final)", org:"PT Pusat Prestasi Nasional", mulai:"2026-11-22", selesai:"2026-11-22", status:"pending", mapel:[], folder:"",
-   docs:{sk:P, peserta:P, piagam:P, publikasi:"https://olimpiade.in/feskonesia-next", pemenang:P}},
-  {no:16, short:"KSPI 2026", nama:"Kompetisi Sains Pelajar Indonesia 2026", org:"Pusat Kejuaraan Pelajar Nusantara (PUSKANTARA)", mulai:"2026-11-22", selesai:"2026-11-22", status:"awarded", mapel:[], folder:"",
-   docs:{sk:L, peserta:P, piagam:P, publikasi:IG("Df_G8wtErzz"), pemenang:IG("DgHQtkGEuXy"), juknis:"https://drive.google.com/drive/folders/17F_VdE0UdJCe3CaFAFwioZjANob9nUQP"}},
-  {no:17, short:"PKAN 2026", nama:"Pekan Kompetisi Akademik Nasional 2026", org:"Penyelenggara Olimpiade Nasional (PON) Indonesia", mulai:"2026-11-29", selesai:"2026-11-29", docs:{}},
-  {no:18, short:"OMI 2026", nama:"Olimpiade Madrasah Indonesia 2026", org:"Yayasan Pusat Prestasi dan Pendidikan Indonesia (Yapresindo)", mulai:"2026-12-06", selesai:"2026-12-06", docs:{}},
-  {no:19, short:"KOHN 4.2", nama:"Kompetisi Online Harmoni Nasional 4.2", org:"PT Harmoni Kreasi Digital", mulai:"2026-12-06", selesai:"2026-12-20",
-   docs:{publikasi:"https://kompetisi.co.id/kohn4-next", juknis:"https://drive.google.com/file/d/1sudnE9GWpcqIeCTRjUWvzYmfLoP0xuz-/view"}},
-  {no:20, short:"FSBI 2026", nama:"Festival Sains Braindicator Indonesia 2026", org:"CV Braindicator Indonesia", mulai:"2026-12-13", selesai:"2026-12-13", docs:{}},
-  {no:21, short:"AMNO 2.2", nama:"Academic Nusantara Olympiad 2.2", org:"PT Pusat Prestasi Nasional", mulai:"2026-12-13", selesai:"2026-12-20",
-   docs:{publikasi:"https://olimpiade.in/amno-next", juknis:"https://drive.google.com/file/d/1Sdn461DZOHyBnZe71C-mPIsTTNBpEw8A/view"}},
-  {no:22, short:"KSP Puskantara 2026", nama:"Kompetisi Sains Puskantara 2026", org:"Pusat Kejuaraan Pelajar Nusantara (PUSKANTARA)", mulai:"2026-12-20", selesai:"2026-12-20", docs:{}},
-  {no:23, short:"KSAI 2026", nama:"Kompetisi Sains Akademik Indonesia 2026", org:"Penyelenggara Olimpiade Nasional (PON) Indonesia", mulai:"2026-12-27", selesai:"2026-12-27", docs:{}},
-  {no:24, short:"OSN-KC 5.2", nama:"Olimpiade Siswa Nasional Khatulistiwa Cup 5.2", org:"PT Ajangjuara Prestasi Nusantara", mulai:"2027-02-07", selesai:"2027-02-07",
-   docs:{publikasi:IG("DfTprYLiWW0"), juknis:"https://drive.google.com/file/d/1CpWDN-sA3yM94Yxi3S0676KhwC90cDRo/view", info:"https://ajangjuara.com/kompetisi?id=IOpYUAVl4bwX"}}
-];
+/* Backup copy of the sheet (27 Nov 2026), used when the live sheet cannot be reached. */
+const BACKUP_CSV = `No.,Event Name,Event Abbreviation,Event Organizer (EO),Start Date,End Date,Level,Subject,Medals,Decree on Medalists,Certificate of Participation,Certificate of Achievement,Curation Status,Proof of Curation Application,Official Publication by the EO,Official Winner Announcement,Award Presentation Video/School Confirmation Letter,Event Guidelines,Event Documentation Showing Facilities and Infrastructure
+1,Indonesian Student Olympiad 2026,ISO 2026,LKP Astikom & Deehati Global Loop,17-Oct-26,18-Oct-26,National,Bahasa Inggris,Silver,https://drive.google.com/file/d/1hrgMrwMwYjdliXvTtUF8uCUyX4pAnHZZ/view?usp=sharing,https://drive.google.com/file/d/1-tLaLSxzJbN8ien48tEPkLr_SeDX2cVE/view?usp=drive_link,-,In progress,-,Instagram,PEMENANG ISO 2026 - Google Drive,-,https://drive.google.com/file/d/1Nbaf34gLQItDvUvQ_evB-KD8A7l47hcm/view?usp=drive_link,-
+2,Indonesian Student Olympiad 2026,ISO 2026,LKP Astikom & Deehati Global Loop,17-Oct-26,18-Oct-26,National,IPA,Gold,https://drive.google.com/file/d/1hrgMrwMwYjdliXvTtUF8uCUyX4pAnHZZ/view?usp=sharing,https://drive.google.com/file/d/1-tLaLSxzJbN8ien48tEPkLr_SeDX2cVE/view?usp=drive_link,https://drive.google.com/file/d/1Z3Ka3lcmtD4Z4t7cxqbY2aqNCeFKja48/view?usp=drive_link,In progress,-,Instagram,PEMENANG ISO 2026 - Google Drive,-,https://drive.google.com/file/d/1Nbaf34gLQItDvUvQ_evB-KD8A7l47hcm/view?usp=drive_link,-
+3,Indonesian Student Olympiad 2026,ISO 2026,LKP Astikom & Deehati Global Loop,17-Oct-26,18-Oct-26,National,PPKN,Bronze,https://drive.google.com/file/d/1hrgMrwMwYjdliXvTtUF8uCUyX4pAnHZZ/view?usp=sharing,https://drive.google.com/file/d/1-tLaLSxzJbN8ien48tEPkLr_SeDX2cVE/view?usp=drive_link,-,In progress,-,Instagram,PEMENANG ISO 2026 - Google Drive,-,https://drive.google.com/file/d/1Nbaf34gLQItDvUvQ_evB-KD8A7l47hcm/view?usp=drive_link,-
+,Kompetisi Matematika dan Ilmu Pengetahuan Nasional 2026,Kompas Nasional 2026,CV Braindicator Indonesia,18-Oct-26,18-Oct-26
+,Kompetisi Sumpah Pemuda Tahun 2026,KSP 2026,LKP Astikom & Deehati Global Loop,24-Oct-26,25-Oct-26
+,Olimpiade Sains Pemuda Indonesia 2026,OSPI 2026,Pusat Kejuaraan Sains Nasional (PUSKANAS),25-Oct-26,25-Oct-26
+,National Olympiad of Academic 2026,NOA 2026,Pusat Kejuaraan Pelajar Nusantara (PUSKANTARA),25-Oct-26,25-Oct-26
+,Olimpiade Siswa Indonesia 52,OSI 52,LKP Astikom & Deehati Global Loop,31-Oct-26,1-Nov-26
+,Festival Olimpiade Santri Indonesia 2026,FOSIA 2026,Penyelenggara Olimpiade Nasional (PON) Indonesia,1-Nov-26,1-Nov-26
+,Festival Kompetisi Online Indonesia 3.2 (penyisihan),FESKONESIA 3.2,PT Pusat Prestasi Nasional,1-Nov-26,1-Nov-26
+,National Heroes Competition,NHC 2026,Pusat Kejuaraan Sains Nasional (PUSKANAS),1-Nov-26,1-Nov-26
+,National Education Competition 2026,NEC 2026,LKP Astikom & Deehati Global Loop,7-Nov-26,8-Nov-26
+,Olimpiade Siswa Nasional Hari Pahlawan 2026,OSN-HP 2026,Yayasan Pusat Prestasi dan Pendidikan Indonesia (Yapresindo),8-Nov-26,8-Nov-26
+,Kompetisi Siswa Indonesia 2026,KSI 2026,LKP Astikom & Deehati Global Loop,14-Nov-26,15-Nov-26
+,Indonesian Science Competition 2026,ISC 2026,CV Braindicator Indonesia,15-Nov-26,15-Nov-26
+,Brilliant Youth Olympiad 2026,BYO 2026,LKP Astikom & Deehati Global Loop,21-Nov-26,22-Nov-26
+,Festival Kompetisi Online Indonesia 3.2 (final),FESKONESIA 3.2 Final,PT Pusat Prestasi Nasional,22-Nov-26,22-Nov-26
+,Kompetisi Sains Pelajar Indonesia 2026,KSPI 2026,Pusat Kejuaraan Pelajar Nusantara (PUSKANTARA),22-Nov-26,22-Nov-26
+,Pekan Kompetisi Akademik Nasional 2026,PKAN 2026,Penyelenggara Olimpiade Nasional (PON) Indonesia,29-Nov-26,29-Nov-26
+,Olimpiade Madrasah Indonesia 2026,OMI 2026,Yayasan Pusat Prestasi dan Pendidikan Indonesia (Yapresindo),6-Dec-26,6-Dec-26
+,Kompetisi Online Harmoni Nasional 4.2,KOHN 4.2,PT Harmoni Kreasi Digital,6-Dec-26,20-Dec-26
+,Festival Sains Braindicator Indonesia 2026,FSBI 2026,CV Braindicator Indonesia,13-Dec-26,13-Dec-26
+,Academic Nusantara Olympiad 2.2,AMNO 2.2,PT Pusat Prestasi Nasional,13-Dec-26,20-Dec-26
+,Kompetisi Sains Puskantara 2026,KSP 2026,Pusat Kejuaraan Pelajar Nusantara (PUSKANTARA),20-Dec-26,20-Dec-26
+,Kompetisi Sains Akademik Indonesia 2026,KSAI 2026,Penyelenggara Olimpiade Nasional (PON) Indonesia,27-Dec-26,27-Dec-26
+,Olimpiade Siswa Nasional Khatulistiwa Cup 5.2,OSN-KC 5.2,PT Ajangjuara Prestasi Nusantara,7-Feb-27,7-Feb-27`;
 /* ========================================================= */
 
 const PAL = ["#ffc53d","#ff6b5b","#ff8fc8","#3ddbaa","#5cc8ff"];
 const TILT = [-1.6, 1.2, -0.8, 1.8, -1.2, 0.9];
-const OLD = {absolute:"Absolute Winner", awarded:"Awarded", proficient:"Proficient Level", pending:"Results pending"};
-const warnaRank = r => { const x = String(r).toLowerCase();
-  if (/absolute|emas|gold|juara\s*1|1st/.test(x)) return "#ffc53d";
-  if (/perak|silver|juara\s*2|2nd/.test(x)) return "#5cc8ff";
-  if (/perunggu|bronze|juara\s*3|3rd/.test(x)) return "#ff6b5b";
-  if (/pending|menunggu|waiting/.test(x)) return "#d9d6f0";
-  if (/proficient|honou?rable|harapan/.test(x)) return "#3ddbaa";
-  return "#ff8fc8"; };
-const DOCS = [["piagam","Award certificate"],["sk","Winner announcement"],["peserta","Participation certificate"],["pemenang","Official winners list"],["publikasi","Official post"],["juknis","Guidelines"],["info","Organiser page"]];
+const P = "progress", L = "local";
+const medalInfo = m => { const x = String(m).toLowerCase();
+  if (/absolute/.test(x)) return {rank:0, col:"#ffc53d"};
+  if (/gold|emas|juara\s*1|1st/.test(x)) return {rank:1, col:"#ffc53d"};
+  if (/silver|perak|juara\s*2|2nd/.test(x)) return {rank:2, col:"#cfd8ea"};
+  if (/bronze|perunggu|juara\s*3|3rd/.test(x)) return {rank:3, col:"#f0a46a"};
+  if (/honou?r|harapan|proficient|merit/.test(x)) return {rank:4, col:"#3ddbaa"};
+  if (/pending|menunggu|waiting/.test(x)) return {rank:8, col:"#d9d6f0"};
+  if (x) return {rank:5, col:"#ff8fc8"};
+  return {rank:9, col:"#d9d6f0"}; };
+const DOCS = [["sk","Medalist decree"],["peserta","Participation certificate"],["pemenang","Official winners list"],["publikasi","Official post"],["video","Award video / school letter"],["juknis","Guidelines"],["dokumentasi","Event photos"]];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https:\/\/[^\s"<>]+$/.test(u||"") ? u : "";
 const driveId = url => { const m = String(url||"").match(/\/(?:file\/d|folders|d)\/([\w-]{10,})|[?&]id=([\w-]{10,})/); return m ? (m[1]||m[2]) : ""; };
@@ -321,7 +311,7 @@ const now = new Date(); const today = `${now.getFullYear()}-${String(now.getMont
 const bisaEmbed = !/claude|anthropic/i.test(location.hostname);
 const $ = id => document.getElementById(id);
 
-/* ---------- reading the Google Sheet ---------- */
+/* ---------- reading the sheet ---------- */
 const parseCSV = t => { const rows = []; let row = [], f = "", q = false;
   for (let i = 0; i < t.length; i++) { const c = t[i];
     if (q) { if (c === '"') { if (t[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
@@ -337,66 +327,88 @@ const toISO = v => { v = String(v||"").trim(); if (!v) return ""; let m;
   if ((m = v.match(/^([A-Za-z]{3})[A-Za-z]*\s+(\d{1,2}),?\s+(\d{4})$/)) && BLN[m[1].toLowerCase()]) return out(m[3],BLN[m[1].toLowerCase()],m[2]);
   if ((m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/))) return +m[1] > 12 || +m[2] <= 12 ? out(m[3],m[2],m[1]) : out(m[3],m[1],m[2]);
   return ""; };
+// A cell is a link (https://...), "in progress", a laptop path (still to upload), or other text (ignored).
 const docVal = v => { v = String(v||"").trim(); if (!v || v === "-") return "";
   if (/^https?:\/\//i.test(v)) return v.replace(/^http:/i,"https:");
   if (/progress|proses/i.test(v)) return P;
   if (/^[\w-]+(\.[\w-]+)+\/\S*$/.test(v)) return "https://" + v;
-  return L; };
+  if (/\\|\.pdf$|\.png$|\.jpe?g$/i.test(v)) return L;
+  return ""; };
 const fromSheet = rows => {
   const h = rows[0].map(x => x.trim().toLowerCase());
   const col = (...keys) => h.findIndex(x => keys.some(k => x.startsWith(k)));
-  const C = {no:col("no"), short:col("singkatan"), nama:col("nama ajang"), org:col("penyelenggara"), mulai:col("tanggal mulai"), selesai:col("tanggal selesai"),
-    sk:col("sk pemenang"), peserta:col("sertifikat peserta"), piagam:col("piagam"), publikasi:col("publikasi"), pemenang:col("tautan daftar pemenang"),
-    juknis:col("pedoman"), info:col("tautan informasi"), rank:col("peringkat"), mapel:col("mata pelajaran"), folder:col("folder")};
+  const C = {short:col("event abbreviation","singkatan"), nama:col("event name","nama ajang"), org:col("event organizer","penyelenggara"),
+    mulai:col("start date","tanggal mulai"), selesai:col("end date","tanggal selesai"), level:col("level","tingkat"),
+    mapel:col("subject","mata pelajaran"), medal:col("medal","peringkat"), sk:col("decree","sk pemenang"),
+    peserta:col("certificate of participation","sertifikat peserta"), cert:col("certificate of achievement","piagam"),
+    publikasi:col("official publication","publikasi"), pemenang:col("official winner","tautan daftar pemenang"),
+    video:col("award presentation","video"), juknis:col("event guidelines","pedoman"), dokumentasi:col("event documentation","dokumentasi"),
+    folder:col("folder")};
   const g = (r,k) => C[k] >= 0 ? String(r[C[k]] ?? "").trim() : "";
-  return rows.slice(1).filter(r => g(r,"nama")).map((r,i) => {
-    const mulai = toISO(g(r,"mulai")), docs = {};
-    ["sk","peserta","piagam","publikasi","pemenang","juknis","info"].forEach(k => { const v = docVal(g(r,k)); if (v) docs[k] = v; });
-    if (docs.info && docs.info === docs.publikasi) delete docs.info;
-    if (docs.juknis && docs.juknis === docs.publikasi) delete docs.juknis;
-    return {no:+g(r,"no") || i+1, short:g(r,"short") || g(r,"nama"), nama:g(r,"nama"), org:g(r,"org"), mulai, selesai:toISO(g(r,"selesai")) || mulai,
-      peringkat:g(r,"rank"), mapel:g(r,"mapel").split(/[,;]/).map(x => x.trim()).filter(Boolean), folder:docVal(g(r,"folder")) === L ? "" : docVal(g(r,"folder")), docs};
-  }).filter(a => a.mulai);
+  const map = new Map();
+  rows.slice(1).forEach((r,i) => {
+    const nama = g(r,"nama"), mulai = toISO(g(r,"mulai")); if (!nama || !mulai) return;
+    const key = (g(r,"short") || nama) + "|" + mulai;
+    let e = map.get(key);
+    if (!e) { e = {i, short:g(r,"short") || nama, nama, org:g(r,"org"), mulai, selesai:toISO(g(r,"selesai")) || mulai, level:g(r,"level"), results:[], docs:{}, folder:""}; map.set(key, e); }
+    if (!e.level) e.level = g(r,"level");
+    DOCS.forEach(([k]) => { const v = docVal(g(r,k)); if (v && (!e.docs[k] || (safeUrl(v) && !safeUrl(e.docs[k])))) e.docs[k] = v; });
+    const f = docVal(g(r,"folder")); if (safeUrl(f)) e.folder = f;
+    const mapel = g(r,"mapel"), medal = g(r,"medal"), cert = docVal(g(r,"cert"));
+    if (mapel || medal || cert) e.results.push({mapel, medal, cert});
+  });
+  return [...map.values()].map(e => { e.results.sort((a,b) => medalInfo(a.medal).rank - medalInfo(b.medal).rank);
+    e.best = e.results.reduce((b,x) => medalInfo(x.medal).rank < medalInfo(b).rank ? x.medal : b, ""); return e; });
 };
 
 /* ---------- drawing the page ---------- */
 const crown = `<svg class="crown" viewBox="0 0 48 40" aria-hidden="true"><path d="M4 12l10 9 10-17 10 17 10-9-4 24H8z" fill="#ffc53d" stroke="#1b1745" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="26" r="3.5" fill="#ff6b5b"/></svg>`;
 const docPills = docs => DOCS.map(([k,label]) => { const u = safeUrl(docs?.[k]);
-  return u ? `<a class="doc${k==="piagam"?" main":""}" href="${esc(u)}" target="_blank" rel="noopener">${esc(label)} ↗</a>` : ""; }).join("");
+  return u ? `<a class="doc" href="${esc(u)}" target="_blank" rel="noopener">${esc(label)} ↗</a>` : ""; }).join("");
 const pending = docs => { const off = DOCS.filter(([k]) => docs?.[k] && !safeUrl(docs[k]));
   if (!off.length) return "";
   const up = off.filter(([k]) => docs[k] !== P).map(([,l]) => l.toLowerCase()), pr = off.filter(([k]) => docs[k] === P).map(([,l]) => l.toLowerCase());
   const j = a => a.length > 1 ? a.slice(0,-1).join(", ") + " and " + a.at(-1) : a[0];
   return `<p class="off-note">${up.length ? `<span>Coming to Google Drive soon: ${esc(j(up))}.</span>` : ""}${pr.length ? `<span>Not issued yet: ${esc(j(pr))}.</span>` : ""}</p>`; };
+const medalsOf = a => a.results.map(r => r.medal).filter(Boolean);
+const badge = a => { const m = medalsOf(a); if (!m.length) return "Results coming soon";
+  if (m.length === 1) return m[0];
+  const c = {}; m.forEach(x => c[x] = (c[x]||0) + 1);
+  return Object.entries(c).sort((x,y) => medalInfo(x[0]).rank - medalInfo(y[0]).rank).map(([k,n]) => `${n} ${k}`).join(" · "); };
+const resultRows = a => a.results.length ? `<ul class="res">${a.results.map(r => { const u = safeUrl(r.cert), mi = medalInfo(r.medal);
+  return `<li><span class="medal" style="--c:${mi.col}">${esc(r.medal || "Result pending")}</span><span class="rs">${esc(r.mapel || "")}</span>${u ? `<a class="doc main" href="${esc(u)}" target="_blank" rel="noopener">Certificate ↗</a>` : r.cert === P ? `<small>certificate in progress</small>` : ""}</li>`; }).join("")}</ul>` : "";
 
 let done = [], soon = [], aktif = "All", mapelList = [], kategori = [];
-const drawChips = () => $("chips").innerHTML = kategori.map(k => `<button class="chip" type="button" style="--c:${k==="All"?"var(--gold)":warnaRank(k)}" data-k="${esc(k)}" aria-pressed="${k===aktif}">${esc(k)}</button>`).join("");
+const drawChips = () => $("chips").innerHTML = kategori.map(k => `<button class="chip" type="button" style="--c:${k==="All"?"var(--gold)":medalInfo(k).col}" data-k="${esc(k)}" aria-pressed="${k===aktif}">${esc(k)}</button>`).join("");
 const draw = () => {
   const q = $("q").value.trim().toLowerCase(), mp = $("tahun").value, u = $("urut").value;
   const list = done.filter(a =>
-    (aktif === "All" || a.peringkat === aktif) && (!mp || a.mapel.includes(mp)) &&
-    (!q || [a.short,a.nama,a.org,a.mapel.join(" "),a.peringkat].join(" ").toLowerCase().includes(q)))
-    .sort((a,b) => u === "lama" ? a.mulai.localeCompare(b.mulai) || a.no-b.no : b.mulai.localeCompare(a.mulai) || b.no-a.no);
-  $("grid").innerHTML = list.length ? list.map((a,i) => { const f = safeUrl(a.folder), abs = /absolute/i.test(a.peringkat);
-    return `<article class="card" style="--c:${warnaRank(a.peringkat)};--r:${TILT[i%TILT.length]}deg">
-      <div class="thumb"><span class="rank">${esc(a.peringkat)}</span><span class="big-short">${abs?crown:""}${esc(a.short)}</span></div>
+    (aktif === "All" || (aktif === "Results coming soon" ? !medalsOf(a).length : medalsOf(a).includes(aktif))) &&
+    (!mp || a.results.some(r => r.mapel === mp)) &&
+    (!q || [a.short,a.nama,a.org,...a.results.map(r => r.mapel + " " + r.medal)].join(" ").toLowerCase().includes(q)))
+    .sort((a,b) => u === "lama" ? a.mulai.localeCompare(b.mulai) || a.i-b.i : b.mulai.localeCompare(a.mulai) || b.i-a.i);
+  $("grid").innerHTML = list.length ? list.map((a,i) => { const f = safeUrl(a.folder), abs = /absolute/i.test(a.best);
+    return `<article class="card" style="--c:${medalInfo(a.best).col};--r:${TILT[i%TILT.length]}deg">
+      <div class="thumb"><span class="rank">${esc(badge(a))}</span><span class="big-short">${abs?crown:""}${esc(a.short)}</span></div>
       <div class="body">
-        ${a.mapel.length ? `<div class="subj">${a.mapel.map(m => `<span class="tag" style="--c:${PAL[(mapelList.indexOf(m)+1)%PAL.length]}">${esc(m)}</span>`).join("")}</div>` : ""}
         <h3>${esc(a.nama)}</h3>
-        <div class="meta"><span>${esc(range(a.mulai,a.selesai))}</span><span>National level</span></div>
+        <div class="meta"><span>${esc(range(a.mulai,a.selesai))}</span>${a.level ? `<span>${esc(a.level)} level</span>` : ""}</div>
         <div class="meta"><span style="white-space:normal">${esc(a.org)}</span></div>
+        ${resultRows(a)}
         <div class="docs">${f ? `<a class="doc main" href="${esc(f)}" target="_blank" rel="noopener">All documents ↗</a>` : ""}${docPills(a.docs)}</div>${pending(a.docs)}
       </div></article>`;
   }).join("") : `<div class="empty">No matching olympiads. Try another search or filter.</div>`;
 };
 const render = data => {
-  data.forEach(a => { a.mapel = a.mapel || []; if (!a.peringkat) a.peringkat = OLD[a.status] || ""; });
-  done = data.filter(a => a.mulai <= today && a.peringkat);
-  soon = data.filter(a => a.mulai > today || !a.peringkat).sort((a,b) => a.mulai.localeCompare(b.mulai));
-  $("stats").innerHTML = [[done.length,"olympiads"],[done.filter(a => /absolute/i.test(a.peringkat)).length,"absolute wins"],[soon.length,"coming up"]]
+  done = data.filter(a => a.mulai <= today);
+  soon = data.filter(a => a.mulai > today).sort((a,b) => a.mulai.localeCompare(b.mulai));
+  const medals = done.flatMap(medalsOf);
+  $("stats").innerHTML = [[done.length,"olympiads"],[medals.length,"medals & awards"],[soon.length,"coming up"]]
     .map(([b,s]) => `<div class="stat"><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join("");
-  kategori = ["All", ...new Set(done.map(a => a.peringkat))]; if (!kategori.includes(aktif)) aktif = "All";
-  mapelList = [...new Set(done.flatMap(a => a.mapel))].sort();
+  kategori = ["All", ...[...new Set(medals)].sort((x,y) => medalInfo(x).rank - medalInfo(y).rank)];
+  if (done.some(a => !medalsOf(a).length)) kategori.push("Results coming soon");
+  if (!kategori.includes(aktif)) aktif = "All";
+  mapelList = [...new Set(done.flatMap(a => a.results.map(r => r.mapel)).filter(Boolean))].sort();
   const keep = $("tahun").value;
   $("tahun").innerHTML = `<option value="">All subjects</option>` + mapelList.map(t => `<option>${esc(t)}</option>`).join("");
   if (mapelList.includes(keep)) $("tahun").value = keep;
@@ -406,7 +418,7 @@ const render = data => {
       <div class="cal" style="--c:${PAL[i%PAL.length]}"><b>${x.d}</b><span>${MON[x.m-1]} ${x.y}</span></div>
       <div><h3>${esc(a.short)} <small style="font-weight:600;color:var(--soft);font-size:14px">· ${esc(a.nama)}</small></h3>
         <p>${esc(a.org)} · ${esc(range(a.mulai,a.selesai))}</p>
-        ${days > 0 ? `<span class="days">${days === 1 ? "Tomorrow!" : `in ${days} days`}</span>` : days === 0 ? `<span class="days">Today!</span>` : `<span class="days">Waiting for results</span>`}</div>
+        <span class="days">${days === 1 ? "Tomorrow!" : `in ${days} days`}</span></div>
       <div class="docs">${docPills(a.docs)}</div></li>`;
   }).join("") : `<li><div></div><div><h3>No olympiads scheduled right now</h3><p>New ones will show up here.</p></div></li>`;
   drawChips(); draw();
@@ -419,7 +431,7 @@ document.title = `${PROFIL.nama}'s Achievements`;
 $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; aktif = b.dataset.k; drawChips(); draw(); });
 ["q","tahun","urut"].forEach(id => $(id).addEventListener("input", draw));
 
-render(ACARA.map(a => ({...a})));
+render(fromSheet(parseCSV(BACKUP_CSV)));
 const sheet = safeUrl(PROFIL.sheetCsv);
 if (sheet) fetch(sheet + (sheet.includes("?") ? "&" : "?") + "t=" + Date.now())
   .then(r => r.ok ? r.text() : Promise.reject(r.status))
