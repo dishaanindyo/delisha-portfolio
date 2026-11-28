@@ -138,8 +138,9 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 .more .docs{border:0;padding-top:10px;margin:0}
 .more .off-note{margin-top:8px}
 .grid{align-items:start}
-.card .res li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
-.res .doc,.res small{margin-left:0}
+.card .res li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.card .res .rs{flex:1 1 8em;min-width:8em;overflow-wrap:anywhere;line-height:1.25}
+.card .res .doc,.card .res small{margin-left:auto}
 
 .cur{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--edge);color:#fff;border-radius:99px;padding:3px 10px 3px 12px;font-size:12px;letter-spacing:.01em}
 :root[data-theme=dark] .cur{background:#fff;color:#1b1745}
