@@ -9,7 +9,7 @@
    IDEA: a scrapbook of winner's stickers; each achievement is a tilted sticker card.
    PICTURE: bouncing rosette with a D monogram over certificates, with confetti and sparkles.
    COLOUR and TYPE: cobalt blue ground, sunny gold, coral, pink, mint and sky stickers; Aptos throughout.
-   LAYOUT: wavy blue hero, sticker stats, filterable sticker wall, wavy Drive band, confetti footer. */
+   LAYOUT: wavy blue hero, sticker stats, filterable sticker wall, coming-up list, confetti footer. */
 :root{color-scheme:light dark;
 --bg:light-dark(#fff8ec,#120f33);--panel:light-dark(#ffffff,#1d1a4d);--ink:light-dark(#1b1745,#f3f1ff);
 --soft:light-dark(#5a5684,#bdb8ea);--blue:#3346e6;--blue2:#2637c9;--gold:#ffc53d;--coral:#ff6b5b;--pink:#ff8fc8;--mint:#3ddbaa;--sky:#5cc8ff;
@@ -68,8 +68,8 @@ nav ul a:hover,nav ul a:focus-visible{background:var(--gold);color:var(--blue2);
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
 /* hall of shine */
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.head h2,.drive h2{font-size:clamp(32px,4.4vw,48px);display:inline-block;position:relative}
-.head h2::after,.drive h2::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M2 8 Q12 1 22 8 T42 8 T62 8 T82 8 T102 8 T118 8' fill='none' stroke='%23ff6b5b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") left/auto 100% repeat-x}
+.head h2{font-size:clamp(32px,4.4vw,48px);display:inline-block;position:relative}
+.head h2::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M2 8 Q12 1 22 8 T42 8 T62 8 T82 8 T102 8 T118 8' fill='none' stroke='%23ff6b5b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") left/auto 100% repeat-x}
 .head p{margin:20px 0 0;color:var(--soft);font-weight:600}
 .tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .tools input,.tools select{font:16px Aptos,'Segoe UI',system-ui,sans-serif;min-height:46px;padding:8px 16px;border-radius:99px;border:3px solid var(--edge);background:var(--panel);color:var(--ink);box-shadow:3px 3px 0 var(--edge)}
@@ -97,19 +97,10 @@ background-image:radial-gradient(rgba(255,255,255,.45) 2px,transparent 2.5px);ba
 .card .none{margin-top:auto;font-size:14px;color:var(--soft);font-weight:600}
 .empty{padding:40px;text-align:center;color:var(--soft);background:var(--panel);border-radius:24px;border:3px dashed var(--soft);grid-column:1/-1}
 .note{font-size:13px;color:var(--soft);margin-top:22px}
-/* drive */
-.drive{background:var(--mint);color:var(--edge);position:relative;padding-top:clamp(70px,9vw,120px)}
-.drive .wave{top:-1px;bottom:auto;transform:scaleY(-1)}
-.drive .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start}
-.drive h2{margin-bottom:26px}
-.drive p{max-width:34em;font-weight:600}
-.frame{border-radius:24px;overflow:hidden;border:3px solid var(--edge);background:#fff;min-height:420px;display:grid;box-shadow:8px 8px 0 var(--edge);transform:rotate(1deg)}
-.frame iframe{width:100%;height:520px;border:0;display:block}
-.frame .alt{place-self:center;text-align:center;padding:30px;color:#4a4670;font-weight:600}
-.frame .alt svg{width:100px;margin-bottom:10px;animation:bob2 2.6s ease-in-out infinite}
-@keyframes bob2{50%{transform:translateY(-8px) rotate(-5deg)}}
 footer{background:var(--blue2);color:#fff;text-align:center;font-size:14px;padding:34px 16px;position:relative;overflow:hidden}
 footer p{margin:4px 0;opacity:.95;position:relative}
+footer{padding-top:clamp(70px,8vw,110px)}
+.fwave{top:-1px;bottom:auto}
 footer .big{font-weight:800;font-size:18px}
 
 .big-short{font-weight:900;font-size:clamp(26px,3vw,34px);color:var(--edge);background:#fff;border:3px solid var(--edge);border-radius:18px;padding:10px 18px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--edge);text-align:center;line-height:1.1;max-width:85%}
@@ -166,7 +157,7 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 .rs{font-weight:700;font-size:15px}
 .res .doc{min-height:30px;padding:3px 10px;font-size:12px;margin-left:auto}
 .res small{color:var(--soft);font-size:12px;font-weight:600;margin-left:auto}
-@media (max-width:860px){.hero .wrap,.drive .box{grid-template-columns:minmax(0,1fr)}.art{max-height:300px;order:-1}.frame{transform:none}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-height:300px;order:-1}}
 @media (max-width:600px){.stat b.word{font-size:17px;overflow-wrap:normal;line-height:1.7}.stats{gap:10px}.stat{padding:10px 12px}.stat small{font-size:13px}nav ul a{padding:8px 11px;font-size:14px}.card{--r:0deg!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
@@ -179,7 +170,6 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
     <li><a href="#home">Home</a></li>
     <li><a href="#achievements">Achievements</a></li>
     <li><a href="#upcoming">Coming up</a></li>
-    <li><a href="#documents">Documents</a></li>
   </ul>
 </div></nav>
 
@@ -190,7 +180,7 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
     <div class="stats" id="stats"></div>
     <div class="cta">
       <a class="btn gold" href="#achievements">View achievements</a>
-      <a class="btn ghost" id="ctaDrive" href="#documents">Open Google Drive folder</a>
+      <a class="btn ghost" href="#upcoming">See what's next</a>
     </div>
   </div>
   <div class="art" aria-hidden="true">
@@ -241,26 +231,18 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
   
 </div></section>
 
-<section class="band" id="upcoming" style="padding-top:0"><div class="wrap">
+<section class="band" id="upcoming" style="padding-top:0;padding-bottom:clamp(48px,7vw,96px)"><div class="wrap">
   <div class="head"><div><h2>Coming up next</h2><p>Competitions Delisha has signed up for. Wish her luck!</p></div></div>
   <ol class="soon" id="soon"></ol>
 </div></section>
 
-<section class="band drive" id="documents"><svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C120 80 240 0 360 40 S600 80 720 40 960 0 1080 40 1320 80 1440 40 V80 H0Z" fill="var(--bg)"/></svg><div class="wrap box">
-  <div>
-    <h2>All documents in Google Drive</h2>
-    <p>All of Delisha's award certificates, participation certificates and winner announcements are kept in one Google Drive folder, sorted by competition. Anything added there shows up here straight away.</p>
-    <div class="cta"><a class="btn gold" id="driveBtn" href="#" rel="noopener" target="_blank">Open folder in Google Drive</a></div>
-  </div>
-  <div class="frame" id="frame"></div>
-</div></section>
 </main>
 
 <footer>
+  <svg class="wave fwave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C120 80 240 0 360 40 S600 80 720 40 960 0 1080 40 1320 80 1440 40 V0 H0Z" fill="var(--bg)"/></svg>
   <div class="confetti" id="conf2" aria-hidden="true"></div>
   <p class="big">Keep shining, Delisha! ✦</p>
   <p id="foot"></p>
-  <p>Documents are stored and managed in Google Drive.</p>
 </footer>
 
 <script>
@@ -272,8 +254,6 @@ const PROFIL = {
   nama: "Delisha",
   namaLengkap: "Delisha Q. Anindyo",
   bio: "A cheerful girl who never gives up on becoming the best version of herself. Here are the achievements she has reached, by God's grace, along her lifelong learning journey.",
-  // Link to the main "OLIMPIADE DELISHA" folder in Google Drive (Share → "Anyone with the link")
-  folderDrive: "",
   // Google Sheets → File → Share → Publish to web → choose the sheet → "Comma-separated values (.csv)" → Publish, then paste the link here.
   // When filled in, the website reads its data from the sheet every time it opens.
   sheetCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRU2RPOZhzlTn4zuWXo_MqgwkV8sZkA8-WaJeWpV4Y1ovC0LO4R1lnIzwLOMkGCyaI9YgKO5ay7-U92/pub?gid=1923505661&single=true&output=csv"
@@ -479,15 +459,6 @@ if (sheet) fetch(sheet + (sheet.includes("?") ? "&" : "?") + "t=" + Date.now())
   .then(t => { const data = fromSheet(parseCSV(t)); if (data.length) render(data); })
   .catch(() => {});
 
-const folder = safeUrl(PROFIL.folderDrive), fid = driveId(folder);
-const btn = $("driveBtn");
-if (folder) { btn.href = folder; } else { btn.removeAttribute("href"); btn.setAttribute("aria-disabled","true"); btn.style.opacity=".55"; btn.textContent = "Folder link coming soon"; }
-const folderIcon = `<svg viewBox="0 0 64 52" aria-hidden="true"><path d="M2 8a6 6 0 0 1 6-6h16l6 6h26a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6Z" fill="#f3b52f"/><path d="M2 16h60v28a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6Z" fill="#ffd36b"/></svg>`;
-$("frame").innerHTML = fid && bisaEmbed
-  ? `<iframe title="${esc(PROFIL.nama)}'s Google Drive folder" src="https://drive.google.com/embeddedfolderview?id=${esc(fid)}#grid" loading="lazy"></iframe>`
-  : `<div class="alt">${folderIcon}<p>${folder
-      ? "The folder appears right here once the site is hosted (for example on GitHub Pages or Netlify). In this preview, use the button to open it."
-      : "Delisha's documents are on their way to Google Drive. They will appear here soon."}</p></div>`;
 
 const sprinkle = (el, n) => { if (!el) return; el.innerHTML = Array.from({length:n}, (_,i) =>
   `<i style="left:${i%3===2?(i*37+11)%96:(i%2?1+(i*7)%4:94+(i*5)%4)}%;top:${i%3===2?2+(i*3)%5:(i*53+7)%96}%;background:${PAL[i%PAL.length]};animation-delay:${(i%5)*.7}s;transform:rotate(${i*29}deg)"></i>`).join(""); };
