@@ -136,6 +136,20 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 @media (max-width:700px){.soon li{grid-template-columns:84px minmax(0,1fr)}.soon .docs{grid-column:1/-1;justify-content:flex-start}.cal b{font-size:24px}}
 
 .docs:empty{display:none}
+.more{margin-top:4px;padding-top:12px;border-top:2px dashed var(--line)}
+.more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 14px;border-radius:99px;border:2px solid var(--edge);font-weight:800;font-size:13px;background:var(--gold);color:var(--edge);transition:transform .15s}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.more[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.more summary:hover{transform:translateY(-2px) rotate(-2deg)}
+.more summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.more .close,.more[open] .open{display:none}.more[open] .close{display:inline}
+.more .docs{border:0;padding-top:10px;margin:0}
+.more .off-note{margin-top:8px}
+.grid{align-items:start}
+.card .res li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+.res .doc,.res small{margin-left:0}
+
 .cur{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--edge);color:#fff;border-radius:99px;padding:3px 10px 3px 12px;font-size:12px;letter-spacing:.01em}
 :root[data-theme=dark] .cur{background:#fff;color:#1b1745}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cur{background:#fff;color:#1b1745}}
@@ -421,7 +435,8 @@ const draw = () => {
         <div class="meta"><span>${esc(range(a.mulai,a.selesai))}</span>${a.level ? `<span>${esc(a.level)} level</span>` : ""}</div>
         <div class="meta"><span style="white-space:normal">${esc(a.org)}</span></div>
         ${resultRows(a)}
-        <div class="docs">${f ? `<a class="doc main" href="${esc(f)}" target="_blank" rel="noopener">All documents ↗</a>` : ""}${docPills(a.docs)}</div>${pending(a.docs)}
+        ${(() => { const inner = `${f ? `<a class="doc main" href="${esc(f)}" target="_blank" rel="noopener">All documents ↗</a>` : ""}${docPills(a.docs)}`, note = pending(a.docs);
+          return inner || note ? `<details class="more"><summary><span class="open">See more</span><span class="close">See less</span></summary><div class="docs">${inner}</div>${note}</details>` : ""; })()}
       </div></article>`;
   }).join("") : `<div class="empty">No matching competitions. Try another search or filter.</div>`;
 };
