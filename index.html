@@ -127,6 +127,18 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 @media (max-width:700px){.soon li{grid-template-columns:84px minmax(0,1fr)}.soon .docs{grid-column:1/-1;justify-content:flex-start}.cal b{font-size:24px}}
 
 .docs:empty{display:none}
+.res{list-style:none;margin:6px 0 2px;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 12px;align-items:center}
+.res li{display:contents}
+.medal{justify-self:start;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--c);color:#1b1745;border:2px solid var(--edge);white-space:nowrap;line-height:1.3}
+.rs{min-width:0;font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:break-word}
+.rs small{display:block;color:var(--soft);font-size:12px;font-weight:600}
+.certlink{color:var(--blue);text-decoration:none;display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 5px;border-bottom:2px solid transparent;transition:border-color .2s}
+:root[data-theme=dark] .certlink{color:#9fb0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .certlink{color:#9fb0ff}}
+.certlink:hover,.certlink:focus-visible{border-color:currentColor;outline:none}
+.certlink .ci{font-size:.8em}
+.certlink .ct{font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:var(--blue);color:#fff}
+
 .more{margin-top:4px;padding-top:12px;border-top:2px dashed var(--line)}
 .more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 14px;border-radius:99px;border:2px solid var(--edge);font-weight:800;font-size:13px;background:var(--gold);color:var(--edge);transition:transform .15s}
 .more summary::-webkit-details-marker{display:none}
@@ -138,9 +150,6 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 .more .docs{border:0;padding-top:10px;margin:0}
 .more .off-note{margin-top:8px}
 .grid{align-items:start}
-.card .res li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
-.card .res .rs{flex:1 1 8em;min-width:8em;overflow-wrap:anywhere;line-height:1.25}
-.card .res .doc,.card .res small{margin-left:auto}
 
 .cur{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--edge);color:#fff;border-radius:99px;padding:3px 10px 3px 12px;font-size:12px;letter-spacing:.01em}
 :root[data-theme=dark] .cur{background:#fff;color:#1b1745}
@@ -152,12 +161,6 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 .evlink .arr{font-size:.75em;margin-left:5px;color:var(--blue);display:inline-block;transition:transform .2s}
 .evlink:hover .arr{transform:translate(2px,-2px)}
 
-.res{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
-.res li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.medal{display:inline-block;font-size:13px;font-weight:800;padding:3px 12px;border-radius:99px;background:var(--c);color:#1b1745;border:2px solid var(--edge);white-space:nowrap}
-.rs{font-weight:700;font-size:15px}
-.res .doc{min-height:30px;padding:3px 10px;font-size:12px;margin-left:auto}
-.res small{color:var(--soft);font-size:12px;font-weight:600;margin-left:auto}
 @media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-height:300px;order:-1}}
 @media (max-width:600px){.stat b.word{font-size:17px;overflow-wrap:normal;line-height:1.7}.stats{gap:10px}.stat{padding:10px 12px}.stat small{font-size:13px}nav ul a{padding:8px 11px;font-size:14px}.card{--r:0deg!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -395,8 +398,8 @@ const badge = a => { const m = medalsOf(a); if (!m.length) return "Results comin
   if (m.length === 1) return m[0];
   const c = {}; m.forEach(x => c[x] = (c[x]||0) + 1);
   return Object.entries(c).sort((x,y) => medalInfo(x[0]).rank - medalInfo(y[0]).rank).map(([k,n]) => `${n} ${k}`).join(" · "); };
-const resultRows = a => a.results.length ? `<ul class="res">${a.results.map(r => { const u = safeUrl(r.cert), mi = medalInfo(r.medal);
-  return `<li><span class="medal" style="--c:${mi.col}">${esc(r.medal || "Result pending")}</span><span class="rs">${esc(r.mapel || "")}</span>${u ? `<a class="doc main" href="${esc(u)}" target="_blank" rel="noopener">Certificate ↗</a>` : r.cert === P ? `<small>certificate in progress</small>` : ""}</li>`; }).join("")}</ul>` : "";
+const resultRows = a => a.results.length ? `<ul class="res">${a.results.map(r => { const u = safeUrl(r.cert), mi = medalInfo(r.medal), sub = esc(r.mapel || "");
+  return `<li><span class="medal" style="--c:${mi.col}">${esc(r.medal || "Pending")}</span><span class="rs">${u ? `<a class="certlink" href="${esc(u)}" target="_blank" rel="noopener" title="Open certificate"><span>${sub}<span class="ci" aria-hidden="true">&nbsp;↗</span></span><span class="ct">certificate</span></a>` : sub}${r.cert === P ? `<small>certificate in progress</small>` : ""}</span></li>`; }).join("")}</ul>` : "";
 
 let done = [], soon = [], aktif = "All", mapelList = [], kategori = [];
 const drawChips = () => $("chips").innerHTML = kategori.map(k => `<button class="chip" type="button" style="--c:${k==="All"?"var(--gold)":medalInfo(k).col}" data-k="${esc(k)}" aria-pressed="${k===aktif}">${esc(k)}</button>`).join("");
