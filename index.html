@@ -82,12 +82,12 @@ nav ul a:hover,nav ul a:focus-visible{background:var(--gold);color:var(--blue2);
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:26px}
 .card{background:var(--panel);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:3px solid var(--edge);box-shadow:7px 7px 0 var(--edge);transform:rotate(var(--r,0deg));transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
 .card:hover{transform:rotate(0) translateY(-6px) scale(1.02);box-shadow:10px 12px 0 var(--edge)}
-.thumb{aspect-ratio:16/10;background:var(--c,var(--gold));position:relative;display:grid;place-items:center;overflow:hidden;border-bottom:3px solid var(--edge);
+.thumb{min-height:210px;background:var(--c,var(--gold));position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:12px 12px 22px;overflow:hidden;border-bottom:3px solid var(--edge);
 background-image:radial-gradient(rgba(255,255,255,.45) 2px,transparent 2.5px);background-size:16px 16px}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .thumb svg{width:40%;height:auto;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .card:hover .thumb svg{transform:rotate(-12deg) scale(1.12)}
-.rank{position:absolute;left:12px;top:12px;background:#fff;color:var(--edge);font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px;z-index:1;border:2px solid var(--edge);transform:rotate(-4deg)}
+.rank{position:relative;flex:none;max-width:100%;background:#fff;color:var(--edge);font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px;z-index:1;border:2px solid var(--edge);transform:rotate(-4deg)}
 .card .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{font-size:20px}
 .meta{font-size:14px;color:var(--soft);display:flex;gap:4px 12px;flex-wrap:wrap;font-weight:600}
@@ -106,7 +106,9 @@ footer .big{font-weight:800;font-size:18px}
 .big-short{font-weight:900;font-size:clamp(26px,3vw,34px);color:var(--edge);background:#fff;border:3px solid var(--edge);border-radius:18px;padding:10px 18px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--edge);text-align:center;line-height:1.1;max-width:85%}
 .card:hover .big-short{transform:rotate(2deg) scale(1.05)}
 .big-short{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
-.crown{display:block;width:40px;margin:-34px auto 2px;transform:rotate(-8deg)}
+.stage{flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:14px}
+.thumb .crown{display:block;width:52px;height:auto;margin-bottom:-12px;position:relative;z-index:1;transform:rotate(-8deg)}
+.card:hover .thumb .crown{transform:rotate(6deg) scale(1.08)}
 .subj{display:flex;gap:6px;flex-wrap:wrap}
 .docs{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;padding-top:12px;border-top:2px dashed var(--line)}
 .doc{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:800;text-decoration:none;border:2px solid var(--edge);background:var(--panel);color:var(--ink);transition:transform .15s,background .15s}
@@ -132,12 +134,13 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 .medal{justify-self:start;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--c);color:#1b1745;border:2px solid var(--edge);white-space:nowrap;line-height:1.3}
 .rs{min-width:0;font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:break-word}
 .rs small{display:block;color:var(--soft);font-size:12px;font-weight:600}
-.certlink{color:var(--blue);text-decoration:none;display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 5px;border-bottom:2px solid transparent;transition:border-color .2s}
+.certlink{color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 :root[data-theme=dark] .certlink{color:#9fb0ff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .certlink{color:#9fb0ff}}
-.certlink:hover,.certlink:focus-visible{border-color:currentColor;outline:none}
-.certlink .ci{font-size:.8em}
-.certlink .ct{font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:var(--blue);color:#fff}
+.certlink:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+.certlink .ci{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;border:2px solid var(--edge);transition:transform .2s}
+.certlink .ci svg{width:13px;height:13px}
+.certlink:hover .ci{transform:translate(2px,-2px) rotate(-8deg)}
 
 .more{margin-top:4px;padding-top:12px;border-top:2px dashed var(--line)}
 .more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 14px;border-radius:99px;border:2px solid var(--edge);font-weight:800;font-size:13px;background:var(--gold);color:var(--edge);transition:transform .15s}
@@ -297,7 +300,7 @@ const PAL = ["#ffc53d","#ff6b5b","#ff8fc8","#3ddbaa","#5cc8ff"];
 const TILT = [-1.6, 1.2, -0.8, 1.8, -1.2, 0.9];
 const P = "progress", L = "local";
 const medalInfo = m => { const x = String(m).toLowerCase();
-  if (/absolute/.test(x)) return {rank:0, col:"#ffc53d"};
+  if (/absolute/.test(x)) return {rank:0, col:"#ff4fa3"};
   if (/gold|emas|juara\s*1|1st/.test(x)) return {rank:1, col:"#ffc53d"};
   if (/silver|perak|juara\s*2|2nd/.test(x)) return {rank:2, col:"#cfd8ea"};
   if (/bronze|perunggu|juara\s*3|3rd/.test(x)) return {rank:3, col:"#f0a46a"};
@@ -399,7 +402,7 @@ const badge = a => { const m = medalsOf(a); if (!m.length) return "Results comin
   const c = {}; m.forEach(x => c[x] = (c[x]||0) + 1);
   return Object.entries(c).sort((x,y) => medalInfo(x[0]).rank - medalInfo(y[0]).rank).map(([k,n]) => `${n} ${k}`).join(" · "); };
 const resultRows = a => a.results.length ? `<ul class="res">${a.results.map(r => { const u = safeUrl(r.cert), mi = medalInfo(r.medal), sub = esc(r.mapel || "");
-  return `<li><span class="medal" style="--c:${mi.col}">${esc(r.medal || "Pending")}</span><span class="rs">${u ? `<a class="certlink" href="${esc(u)}" target="_blank" rel="noopener" title="Open certificate"><span>${sub}<span class="ci" aria-hidden="true">&nbsp;↗</span></span><span class="ct">certificate</span></a>` : sub}${r.cert === P ? `<small>certificate in progress</small>` : ""}</span></li>`; }).join("")}</ul>` : "";
+  return `<li><span class="medal" style="--c:${mi.col}">${esc(r.medal || "Pending")}</span><span class="rs">${u ? `<a class="certlink" href="${esc(u)}" target="_blank" rel="noopener" title="Open certificate" aria-label="${sub} certificate"><span>${sub}</span><span class="ci" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6"/></svg></span></a>` : sub}${r.cert === P ? `<small>certificate in progress</small>` : ""}</span></li>`; }).join("")}</ul>` : "";
 
 let done = [], soon = [], aktif = "All", mapelList = [], kategori = [];
 const drawChips = () => $("chips").innerHTML = kategori.map(k => `<button class="chip" type="button" style="--c:${k==="All"?"var(--gold)":medalInfo(k).col}" data-k="${esc(k)}" aria-pressed="${k===aktif}">${esc(k)}</button>`).join("");
@@ -412,7 +415,7 @@ const draw = () => {
     .sort((a,b) => u === "lama" ? a.mulai.localeCompare(b.mulai) || a.i-b.i : b.mulai.localeCompare(a.mulai) || b.i-a.i);
   $("grid").innerHTML = list.length ? list.map((a,i) => { const f = safeUrl(a.folder), abs = /absolute/i.test(a.best);
     return `<article class="card" style="--c:${medalInfo(a.best).col};--r:${TILT[i%TILT.length]}deg">
-      <div class="thumb"><span class="rank">${esc(badge(a))}</span><span class="big-short">${abs?crown:""}${esc(a.short)}</span></div>
+      <div class="thumb"><span class="rank">${esc(badge(a))}</span><span class="stage">${abs?crown:""}<span class="big-short">${esc(a.short)}</span></span></div>
       <div class="body">
         ${curBadge(a)}
         <h3>${nameLink(a, esc(a.nama))}</h3>
