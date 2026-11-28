@@ -103,10 +103,10 @@ footer{padding-top:clamp(70px,8vw,110px)}
 .fwave{top:-1px;bottom:auto}
 footer .big{font-weight:800;font-size:18px}
 
-.big-short{font-weight:900;font-size:clamp(26px,3vw,34px);color:var(--edge);background:#fff;border:3px solid var(--edge);border-radius:18px;padding:10px 18px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--edge);text-align:center;line-height:1.1;max-width:85%}
+.big-short{font-weight:900;font-size:clamp(19px,8.4cqi,34px);overflow-wrap:break-word;hyphens:manual;color:var(--edge);background:#fff;border:3px solid var(--edge);border-radius:18px;padding:10px 18px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--edge);text-align:center;line-height:1.1;max-width:85%}
 .card:hover .big-short{transform:rotate(2deg) scale(1.05)}
 .big-short{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
-.stage{flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:14px}
+.stage{container-type:inline-size;width:100%;flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:14px}
 .thumb .crown{display:block;width:52px;height:auto;margin-bottom:-12px;position:relative;z-index:1;transform:rotate(-8deg)}
 .card:hover .thumb .crown{transform:rotate(6deg) scale(1.08)}
 .subj{display:flex;gap:6px;flex-wrap:wrap}
@@ -164,6 +164,47 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 .evlink .arr{font-size:.75em;margin-left:5px;color:var(--blue);display:inline-block;transition:transform .2s}
 .evlink:hover .arr{transform:translate(2px,-2px)}
 
+
+/* profile, academics, activities */
+.grade{display:inline-block;margin:14px 0 0;background:#fff;color:var(--blue2);font-weight:800;font-size:15px;padding:5px 14px;border-radius:99px;border:3px solid var(--edge)}
+.facts{display:grid;gap:8px;margin:-8px 0 22px}
+.fact{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fact b{font-size:13px;font-weight:800;opacity:.85;margin-right:4px}
+.fact span{font-size:13px;font-weight:700;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.5);padding:2px 10px;border-radius:99px}
+.empty.soft{border:3px dashed var(--line);background:var(--panel);padding:28px;text-align:center;color:var(--soft);font-weight:600;border-radius:22px}
+.acad-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px;align-items:stretch;margin-bottom:22px}
+.atiles{display:grid;gap:12px;align-content:start}
+.atile{background:var(--panel);border:3px solid var(--edge);border-radius:20px;padding:12px 16px;box-shadow:5px 5px 0 var(--edge)}
+.atile:nth-child(1){background:var(--sky);color:#1b1745}.atile:nth-child(3){background:var(--gold);color:#1b1745}
+.atile b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:900;line-height:1.05}
+.atile small{font-size:13px;font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:10px;background:var(--panel);border:3px solid var(--edge);border-radius:22px;padding:18px 16px 12px;box-shadow:6px 6px 0 var(--edge);min-height:240px;overflow-x:auto}
+.bar{flex:1 0 46px;height:200px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.bar i{display:block;width:100%;max-width:56px;background:var(--blue);border:2.5px solid var(--edge);border-radius:12px 12px 4px 4px}
+.bar:last-child i{background:var(--pink)}
+.bv{font-size:13px;font-weight:800}.bl{font-size:12px;font-weight:700;color:var(--soft);white-space:nowrap}
+.atable{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:3px solid var(--edge);border-radius:18px;overflow:hidden;font-size:15px}
+.atable th{background:var(--blue2);color:#fff;text-align:left;font-size:13px;padding:10px 12px;white-space:nowrap}
+.atable td{padding:10px 12px;border-top:1.5px solid var(--line);vertical-align:top}
+.atable .num{text-align:right;white-space:nowrap}
+.chip small{font-size:12px;opacity:.7;margin-left:2px}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;align-items:start}
+.act{background:var(--panel);border:3px solid var(--edge);border-radius:22px;padding:18px 20px 20px;box-shadow:6px 6px 0 var(--edge);border-top:12px solid var(--c);display:flex;flex-direction:column;gap:8px}
+.act h3{font-size:20px}
+.act .who{margin:0;font-weight:700;font-size:15px}
+.act .did{margin:2px 0 0;font-size:15px}
+.act .impact{margin:0;font-size:15px;background:color-mix(in srgb,var(--c) 22%,transparent);border-radius:12px;padding:8px 12px}
+.act .impact b{display:block;font-size:12px;font-weight:800;text-transform:none;opacity:.8}
+.evid{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-top:10px;border-top:2px dashed var(--line);margin-top:4px}
+.evid small{color:var(--soft);font-size:13px;font-weight:600}
+@media (max-width:760px){.acad-top{grid-template-columns:minmax(0,1fr)}.atiles{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+@media (max-width:600px){.atable thead{display:none}.atable,.atable tbody{display:block}.atable tr{display:block;padding:10px 14px}.atable tr+tr{border-top:1.5px solid var(--line)}.atable td{display:flex;gap:10px;border:0;padding:3px 0;text-align:left!important;white-space:normal}.atable td::before{content:attr(data-l);flex:none;width:7.2em;font-size:12px;font-weight:800;color:var(--soft);padding-top:2px}.atable td:empty{display:none}}
+.moreall{display:flex;justify-content:center;margin-top:26px}.moreall:empty{display:none}
+.seeall{min-height:46px;padding:10px 22px;border-radius:99px;border:3px solid var(--edge);background:var(--gold);color:var(--edge);font:800 15px Aptos,'Segoe UI',system-ui,sans-serif;cursor:pointer;box-shadow:4px 4px 0 var(--edge);transition:transform .15s,box-shadow .15s}
+.seeall:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--edge)}
+.seeall:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.subs{display:flex;flex-wrap:wrap;gap:5px}.subs span{white-space:nowrap;font-size:13px;background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:1px 9px}.subs b{font-weight:800}
+.atile:nth-child(4){background:var(--mint);color:#1b1745}.atile:nth-child(4) b{font-size:clamp(22px,2.6vw,30px)}
 @media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-height:300px;order:-1}}
 @media (max-width:600px){.stat b.word{font-size:17px;overflow-wrap:normal;line-height:1.7}.stats{gap:10px}.stat{padding:10px 12px}.stat small{font-size:13px}nav ul a{padding:8px 11px;font-size:14px}.card{--r:0deg!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -175,15 +216,19 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
   <a class="logo" href="#home"><i>D</i>Delisha</a>
   <ul>
     <li><a href="#home">Home</a></li>
-    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#academics">Academics</a></li>
+    <li><a href="#achievements">Competitions</a></li>
+    <li><a href="#activities">Activities</a></li>
     <li><a href="#upcoming">Coming up</a></li>
   </ul>
 </div></nav>
 
 <header class="hero band" id="home"><div class="confetti" id="conf" aria-hidden="true"></div><div class="wrap">
   <div>
-    <h1><span class="kick">★ Achievement Portfolio</span><span id="nama">Delisha</span></h1>
+    <h1><span class="kick">★ Student Portfolio</span><span id="nama">Delisha</span></h1>
+    <p class="grade" id="grade" hidden></p>
     <p class="bio" id="bio"></p>
+    <div class="facts" id="facts"></div>
     <div class="stats" id="stats"></div>
     <div class="cta">
       <a class="btn gold" href="#achievements">View achievements</a>
@@ -221,26 +266,40 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 </div><svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C120 80 240 0 360 40 S600 80 720 40 960 0 1080 40 1320 80 1440 40 V80 H0Z" fill="var(--bg)"/></svg></header>
 
 <main>
-<section class="band" id="achievements"><div class="wrap">
+<section class="band" id="academics"><div class="wrap">
+  <div class="head"><div><h2>Academics</h2><p>Each report card reflects the small, consistent steps she takes as she learns—with perseverance, patience, and a willingness to keep trying.</p></div></div>
+  <div id="acad"></div>
+</div></section>
+
+<section class="band" id="achievements" style="padding-top:0"><div class="wrap">
   <div class="head">
-    <div><h2>Hall of Shine</h2><p>Every competition Delisha has taken part in, with her medals, certificates and the official results.</p></div>
+    <div><h2>Competitions &amp; Milestones</h2><p>Each competition brings new experiences, lessons, and opportunities to grow.</p></div>
   </div>
   <div class="tools">
     <input id="q" type="search" placeholder="Search competitions, organisers or subjects…" aria-label="Search achievements">
     <select id="tahun" aria-label="Filter by subject"></select>
     <select id="urut" aria-label="Sort">
+      <option value="top">Featured</option>
       <option value="baru">Newest first</option>
       <option value="lama">Oldest first</option>
           </select>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
   <div class="grid" id="grid"></div>
+  <div class="moreall" id="gridmore"></div>
   
 </div></section>
 
+<section class="band" id="activities" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><h2>Beyond the Classroom</h2><p>Exploring her interests, learning alongside others, and finding small ways to contribute.</p></div></div>
+  <div class="chips" id="actchips" role="group" aria-label="Filter activities"></div>
+  <div class="acts" id="acts"></div>
+</div></section>
+
 <section class="band" id="upcoming" style="padding-top:0;padding-bottom:clamp(48px,7vw,96px)"><div class="wrap">
-  <div class="head"><div><h2>Coming up next</h2><p>Competitions Delisha has signed up for. Wish her luck!</p></div></div>
+  <div class="head"><div><h2>Coming up next</h2><p>Upcoming competitions and new opportunities to learn and grow.</p></div></div>
   <ol class="soon" id="soon"></ol>
+  <div class="moreall" id="soonmore"></div>
 </div></section>
 
 </main>
@@ -260,9 +319,13 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 const PROFIL = {
   nama: "Delisha",
   namaLengkap: "Delisha Q. Anindyo",
-  bio: "A cheerful girl who never gives up on becoming the best version of herself. Here are the achievements she has reached, by God's grace, along her lifelong learning journey.",
+  bio: "A cheerful girl who enjoys learning and keeps trying, one small step at a time. By God’s grace, each new experience helps her grow.",
   // Google Sheets → File → Share → Publish to web → choose the sheet → "Comma-separated values (.csv)" → Publish, then paste the link here.
   // When filled in, the website reads its data from the sheet every time it opens.
+  // Publish to web → CSV links of the other tabs. Leave empty until the tab is ready.
+  profileCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRU2RPOZhzlTn4zuWXo_MqgwkV8sZkA8-WaJeWpV4Y1ovC0LO4R1lnIzwLOMkGCyaI9YgKO5ay7-U92/pub?gid=684899982&single=true&output=csv",
+  academicsCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRU2RPOZhzlTn4zuWXo_MqgwkV8sZkA8-WaJeWpV4Y1ovC0LO4R1lnIzwLOMkGCyaI9YgKO5ay7-U92/pub?gid=1165235562&single=true&output=csv",
+  portfolioCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRU2RPOZhzlTn4zuWXo_MqgwkV8sZkA8-WaJeWpV4Y1ovC0LO4R1lnIzwLOMkGCyaI9YgKO5ay7-U92/pub?gid=1269246338&single=true&output=csv",
   sheetCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRU2RPOZhzlTn4zuWXo_MqgwkV8sZkA8-WaJeWpV4Y1ovC0LO4R1lnIzwLOMkGCyaI9YgKO5ay7-U92/pub?gid=1923505661&single=true&output=csv"
 };
 
@@ -406,14 +469,38 @@ const resultRows = a => a.results.length ? `<ul class="res">${a.results.map(r =>
 
 let done = [], soon = [], aktif = "All", mapelList = [], kategori = [];
 const drawChips = () => $("chips").innerHTML = kategori.map(k => `<button class="chip" type="button" style="--c:${k==="All"?"var(--gold)":medalInfo(k).col}" data-k="${esc(k)}" aria-pressed="${k===aktif}">${esc(k)}</button>`).join("");
+const GRID_MAX = 8, SOON_MAX = 3;
+let gridAll = false, soonAll = false, soonActs = [];
+const absCount = a => a.results.filter(r => /absolute/i.test(r.medal)).length;
+const moreBtn = (k, open, n, label) => `<button class="seeall" type="button" data-more="${k}" aria-expanded="${open}">${open ? "See less" : `${label} (${n})`}</button>`;
+document.addEventListener("click", e => { const b = e.target.closest("[data-more]"); if (!b) return;
+  if (b.dataset.more === "grid") { gridAll = !gridAll; draw(); if (!gridAll) $("achievements").scrollIntoView({behavior:"smooth"}); }
+  else { soonAll = !soonAll; drawSoon(); if (!soonAll) $("upcoming").scrollIntoView({behavior:"smooth"}); } });
+const drawSoon = () => {
+  const items = [...soon.map(a => ({kind:"comp", d:a.mulai, a})), ...soonActs.map(a => ({kind:"act", d:a.start, a}))].sort((x,y) => x.d.localeCompare(y.d));
+  const view = soonAll ? items : items.slice(0, SOON_MAX);
+  $("soonmore").innerHTML = items.length > SOON_MAX ? moreBtn("soon", soonAll, items.length - SOON_MAX, "See more upcoming") : "";
+  $("soon").innerHTML = items.length ? view.map((it,i) => {
+    const x = pd(it.d), days = Math.round((new Date(it.d+"T00:00:00") - new Date(today+"T00:00:00"))/864e5), a = it.a;
+    const when = `<span class="days">${days <= 0 ? "Today!" : days === 1 ? "Tomorrow!" : `in ${days} days`}</span>`;
+    const body = it.kind === "comp"
+      ? `<div>${curBadge(a)}<h3>${nameLink(a, `${esc(a.short)} <small style="font-weight:600;color:var(--soft);font-size:14px">· ${esc(a.nama)}</small>`)}</h3>
+        <p>Competition · ${esc(a.org)} · ${esc(range(a.mulai,a.selesai))}</p>${when}</div><div class="docs">${docPills(a.docs)}</div>`
+      : `<div><h3>${esc(a.title)}</h3><p>${esc(a.cat || "Activity")}${a.org ? ` · ${esc(a.org)}` : ""}${a.role ? ` · ${esc(a.role)}` : ""}</p>${when}</div><div class="docs"></div>`;
+    return `<li><div class="cal" style="--c:${it.kind === "act" ? catCol(a.cat) : PAL[i%PAL.length]}"><b>${x.d}</b><span>${MON[x.m-1]} ${x.y}</span></div>${body}</li>`;
+  }).join("") : `<li><div></div><div><h3>Nothing scheduled right now</h3><p>New competitions and activities will show up here.</p></div></li>`; };
 const draw = () => {
   const q = $("q").value.trim().toLowerCase(), mp = $("tahun").value, u = $("urut").value;
   const list = done.filter(a =>
     (aktif === "All" || (aktif === "Results coming soon" ? !medalsOf(a).length : medalsOf(a).includes(aktif))) &&
     (!mp || a.results.some(r => r.mapel === mp)) &&
     (!q || [a.short,a.nama,a.org,...a.results.map(r => r.mapel + " " + r.medal)].join(" ").toLowerCase().includes(q)))
-    .sort((a,b) => u === "lama" ? a.mulai.localeCompare(b.mulai) || a.i-b.i : b.mulai.localeCompare(a.mulai) || b.i-a.i);
-  $("grid").innerHTML = list.length ? list.map((a,i) => { const f = safeUrl(a.folder), abs = /absolute/i.test(a.best);
+    .sort(u === "lama" ? (a,b) => a.mulai.localeCompare(b.mulai) || a.i-b.i
+        : u === "baru" ? (a,b) => b.mulai.localeCompare(a.mulai) || b.i-a.i
+        : (a,b) => (b.kurasi ?? -1) - (a.kurasi ?? -1) || absCount(b) - absCount(a) || b.mulai.localeCompare(a.mulai) || b.i-a.i);
+  const total = list.length, view = gridAll ? list : list.slice(0, GRID_MAX);
+  $("gridmore").innerHTML = total > GRID_MAX ? moreBtn("grid", gridAll, total - GRID_MAX, "See more competitions") : "";
+  $("grid").innerHTML = total ? view.map((a,i) => { const f = safeUrl(a.folder), abs = /absolute/i.test(a.best);
     return `<article class="card" style="--c:${medalInfo(a.best).col};--r:${TILT[i%TILT.length]}deg">
       <div class="thumb"><span class="rank">${esc(badge(a))}</span><span class="stage">${abs?crown:""}<span class="big-short">${esc(a.short)}</span></span></div>
       <div class="body">
@@ -440,15 +527,7 @@ const render = data => {
   const keep = $("tahun").value;
   $("tahun").innerHTML = `<option value="">All subjects</option>` + mapelList.map(t => `<option>${esc(t)}</option>`).join("");
   if (mapelList.includes(keep)) $("tahun").value = keep;
-  $("soon").innerHTML = soon.length ? soon.map((a,i) => {
-    const x = pd(a.mulai), days = Math.round((new Date(a.mulai+"T00:00:00") - new Date(today+"T00:00:00"))/864e5);
-    return `<li>
-      <div class="cal" style="--c:${PAL[i%PAL.length]}"><b>${x.d}</b><span>${MON[x.m-1]} ${x.y}</span></div>
-      <div>${curBadge(a)}<h3>${nameLink(a, `${esc(a.short)} <small style="font-weight:600;color:var(--soft);font-size:14px">· ${esc(a.nama)}</small>`)}</h3>
-        <p>${esc(a.org)} · ${esc(range(a.mulai,a.selesai))}</p>
-        <span class="days">${days === 1 ? "Tomorrow!" : `in ${days} days`}</span></div>
-      <div class="docs">${docPills(a.docs)}</div></li>`;
-  }).join("") : `<li><div></div><div><h3>No competitions scheduled right now</h3><p>New ones will show up here.</p></div></li>`;
+  drawSoon();
   drawChips(); draw();
 };
 
@@ -456,8 +535,8 @@ $("nama").textContent = PROFIL.namaLengkap || PROFIL.nama;
 $("bio").textContent = PROFIL.bio;
 $("foot").textContent = `© ${now.getFullYear()} ${PROFIL.namaLengkap}'s Achievement Portfolio`;
 document.title = `${PROFIL.nama}'s Achievements`;
-$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; aktif = b.dataset.k; drawChips(); draw(); });
-["q","tahun","urut"].forEach(id => $(id).addEventListener("input", draw));
+$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; aktif = b.dataset.k; gridAll = false; drawChips(); draw(); });
+["q","tahun","urut"].forEach(id => $(id).addEventListener("input", () => { gridAll = false; draw(); }));
 
 render(fromSheet(parseCSV(BACKUP_CSV)));
 const sheet = safeUrl(PROFIL.sheetCsv);
@@ -466,6 +545,78 @@ if (sheet) fetch(sheet + (sheet.includes("?") ? "&" : "?") + "t=" + Date.now())
   .then(t => { const data = fromSheet(parseCSV(t)); if (data.length) render(data); })
   .catch(() => {});
 
+
+
+/* ---------- profile, academics, portfolio ---------- */
+const getCSV = u => fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now()).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(parseCSV);
+const table = rows => { const h = (rows[0] || []).map(x => x.trim().toLowerCase());
+  return rows.slice(1).filter(r => r.some(c => String(c).trim())).map(r => { const o = {}; h.forEach((k,i) => o[k] = String(r[i] ?? "").trim()); return o; }); };
+const pick = (o, ...keys) => { for (const k of keys) { const f = Object.keys(o).find(x => x.startsWith(k)); if (f && o[f]) return o[f]; } return ""; };
+const shown = o => !/^(no|n|hide|hidden|tidak)$/i.test(pick(o, "show"));
+const mon = iso => { if (!iso) return ""; const x = pd(iso); return `${MON[x.m-1]} ${x.y}`; };
+
+const renderProfile = rows => { const kv = {}; rows.slice(1).forEach(r => { if (r[0]) kv[r[0].trim().toLowerCase()] = String(r[1] ?? "").trim(); });
+  if (kv["full name"]) $("nama").textContent = kv["full name"];
+  if (kv["bio"]) $("bio").textContent = kv["bio"];
+  if (kv["grade"]) { $("grade").textContent = kv["grade"]; $("grade").hidden = false; }
+  const chips = (label, v) => v ? `<div class="fact"><b>${esc(label)}</b>${v.split(/[,;]/).map(x => x.trim()).filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</div>` : "";
+  $("facts").innerHTML = chips("Interests", kv["interests"]) + chips("Languages", kv["languages"]); };
+
+const emptyBox = msg => `<div class="empty soft">${esc(msg)}</div>`;
+const SUBJECTS = ["Math","Indonesian","English","Science","Physics","Biology","Chemistry","Geography","History","Economics","Sociology"];
+const renderAcad = list => {
+  const rows = list.filter(shown).map(o => ({year:pick(o,"academic year","year"), grade:pick(o,"grade"), sem:pick(o,"semester"), avg:parseFloat(pick(o,"average").replace(",", ".")),
+    rank:parseInt(pick(o,"class rank","rank")), size:parseInt(pick(o,"class size")), hl:pick(o,"highlight"), link:safeUrl(docVal(pick(o,"report"))),
+    subs:SUBJECTS.map(k => [k, parseFloat(String(o[k.toLowerCase()] ?? "").replace(",", "."))]).filter(([,v]) => !isNaN(v))})).filter(r => r.year || r.avg);
+  if (!rows.length) { $("acad").innerHTML = emptyBox("Report card results will appear here soon."); return; }
+  rows.sort((a,b) => (a.year + a.sem).localeCompare(b.year + b.sem));
+  const avgs = rows.map(r => r.avg).filter(x => !isNaN(x)), latest = rows.at(-1);
+  const mean = avgs.length ? (avgs.reduce((a,b) => a+b, 0) / avgs.length) : NaN;
+  const ranks = rows.filter(r => r.rank > 0), best = ranks.length ? ranks.reduce((a,b) => b.rank < a.rank ? b : a) : null;
+  const lo = Math.max(0, Math.floor((Math.min(...avgs, 100) - 8) / 5) * 5);
+  const tiles = [
+    [isNaN(latest.avg) ? "–" : latest.avg.toFixed(1), `latest average (Grade ${latest.grade}, Sem ${latest.sem})`],
+    [isNaN(mean) ? "–" : mean.toFixed(1), `average over ${avgs.length} semester${avgs.length > 1 ? "s" : ""}`],
+    best ? [`#${best.rank}`, `best class rank${best.size ? ` of ${best.size}` : ""}`] : null,
+    latest.subs.length ? (([k,v]) => [`${k} ${v}`, "strongest subject this semester"])(latest.subs.reduce((a,b) => b[1] > a[1] ? b : a)) : null].filter(Boolean);
+  $("acad").innerHTML = `<div class="acad-top"><div class="atiles">${tiles.map(([b,s]) => `<div class="atile"><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join("")}</div>
+    <div class="bars" role="img" aria-label="Report card average per semester">${rows.map(r => { const h = isNaN(r.avg) ? 0 : Math.max(6, (r.avg - lo) / (100 - lo) * 100);
+      return `<div class="bar"><span class="bv">${isNaN(r.avg) ? "–" : esc(r.avg.toFixed(1))}</span><i style="height:${h}%"></i><span class="bl">G${esc(r.grade)}·S${esc(r.sem)}</span></div>`; }).join("")}</div></div>
+    <div class="scroll"><table class="atable"><thead><tr><th>School year</th><th>Grade</th><th>Semester</th><th class="num">Average</th><th class="num">Class rank</th><th>Subject scores</th><th>Highlights</th><th>Report card</th></tr></thead><tbody>
+    ${rows.slice().reverse().map(r => `<tr><td data-l="School year">${esc(r.year)}</td><td data-l="Grade">${esc(r.grade)}</td><td data-l="Semester">${esc(r.sem)}</td><td class="num" data-l="Average"><b>${isNaN(r.avg) ? "–" : esc(r.avg.toFixed(1))}</b></td><td class="num" data-l="Class rank">${r.rank ? `${esc(r.rank)}${r.size ? ` / ${esc(r.size)}` : ""}` : "–"}</td><td data-l="Subjects">${r.subs.length ? `<span class="subs">${r.subs.map(([k,v]) => `<span><b>${esc(k)}</b> ${esc(v)}</span>`).join("")}</span>` : "–"}</td><td data-l="Highlights">${esc(r.hl)}</td><td data-l="Report card">${r.link ? `<a class="certlink" href="${esc(r.link)}" target="_blank" rel="noopener"><span>View</span><span class="ci" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6"/></svg></span></a>` : "–"}</td></tr>`).join("")}
+    </tbody></table></div>`; };
+
+const CATS = [["Academic Award","#ffc53d"],["Leadership & Teamwork","#5cc8ff"],["Social Contribution","#ff8fc8"],["Project & Creative Work","#3ddbaa"],["Extracurricular","#b79cff"],["Language & Communication","#ffb38a"]];
+const catCol = c => (CATS.find(([k]) => k.toLowerCase() === String(c).toLowerCase()) || [0,"#e6e3f5"])[1];
+let acts = [], actOn = "All";
+const drawActs = () => {
+  const cats = [...new Set(acts.map(a => a.cat))].sort((a,b) => CATS.findIndex(([k]) => k === a) - CATS.findIndex(([k]) => k === b));
+  if (!acts.length) { $("actchips").innerHTML = ""; $("acts").innerHTML = emptyBox("Leadership roles, community service, projects and extracurriculars will appear here soon."); return; }
+  if (actOn !== "All" && !cats.includes(actOn)) actOn = "All";
+  $("actchips").innerHTML = ["All", ...cats].map(k => `<button class="chip" type="button" style="--c:${k === "All" ? "var(--gold)" : catCol(k)}" data-k="${esc(k)}" aria-pressed="${k === actOn}">${esc(k)} <small>${k === "All" ? acts.length : acts.filter(a => a.cat === k).length}</small></button>`).join("");
+  const arrow = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6"/></svg>`;
+  $("acts").innerHTML = acts.filter(a => actOn === "All" || a.cat === actOn).map(a => `<article class="act" style="--c:${catCol(a.cat)}">
+      <span class="tag">${esc(a.cat || "Activity")}</span>
+      <h3>${esc(a.title)}</h3>
+      <p class="who">${[a.role, a.org].filter(Boolean).map(esc).join(" · ")}</p>
+      <div class="meta"><span>${esc(a.start ? (a.end && mon(a.end) === mon(a.start) ? mon(a.start) : `${mon(a.start)} – ${a.end ? mon(a.end) : "Present"}`) : "")}</span>${a.level ? `<span>${esc(a.level)} level</span>` : ""}${a.hours ? `<span>${esc(a.hours)} hours</span>` : ""}</div>
+      ${a.did ? `<p class="did">${esc(a.did)}</p>` : ""}
+      ${a.impact ? `<p class="impact"><b>Impact</b>${esc(a.impact)}</p>` : ""}
+      ${a.ev.length || a.ver ? `<div class="evid">${a.ev.map((u,i) => `<a class="certlink" href="${esc(u)}" target="_blank" rel="noopener"><span>Evidence${a.ev.length > 1 ? " " + (i+1) : ""}</span><span class="ci" aria-hidden="true">${arrow}</span></a>`).join("")}${a.ver ? `<small>Verified by ${esc(a.ver)}</small>` : ""}</div>` : ""}
+    </article>`).join(""); };
+$("actchips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; actOn = b.dataset.k; drawActs(); });
+const renderActs = list => { acts = list.filter(shown).map(o => ({cat:pick(o,"category"), title:pick(o,"title"), role:pick(o,"role"), org:pick(o,"organization","organisation","place"), level:pick(o,"level"),
+    start:toISO(pick(o,"start")), end:toISO(pick(o,"end")), did:pick(o,"what she did","description"), impact:pick(o,"impact"), hours:pick(o,"hours"),
+    ev:["evidence link 1","evidence link 2","evidence link 3"].map(k => safeUrl(docVal(o[k] || ""))).filter(Boolean), ver:pick(o,"verified")})).filter(a => a.title)
+    .sort((a,b) => (!b.end) - (!a.end) || (b.start || "").localeCompare(a.start || ""));
+  soonActs = acts.filter(a => a.start && a.start > today); acts = acts.filter(a => !(a.start && a.start > today));
+  drawActs(); drawSoon(); };
+
+renderAcad([]); renderActs([]);
+const P1 = safeUrl(PROFIL.profileCsv), P2 = safeUrl(PROFIL.academicsCsv), P3 = safeUrl(PROFIL.portfolioCsv);
+if (P1) getCSV(P1).then(renderProfile).catch(() => {});
+if (P2) getCSV(P2).then(r => renderAcad(table(r))).catch(() => {});
+if (P3) getCSV(P3).then(r => renderActs(table(r))).catch(() => {});
 
 const sprinkle = (el, n) => { if (!el) return; el.innerHTML = Array.from({length:n}, (_,i) =>
   `<i style="left:${i%3===2?(i*37+11)%96:(i%2?1+(i*7)%4:94+(i*5)%4)}%;top:${i%3===2?2+(i*3)%5:(i*53+7)%96}%;background:${PAL[i%PAL.length]};animation-delay:${(i%5)*.7}s;transform:rotate(${i*29}deg)"></i>`).join(""); };
