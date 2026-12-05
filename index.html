@@ -208,6 +208,93 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 @media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-height:300px;order:-1}}
 @media (max-width:600px){.stat b.word{font-size:17px;overflow-wrap:normal;line-height:1.7}.stats{gap:10px}.stat{padding:10px 12px}.stat small{font-size:13px}nav ul a{padding:8px 11px;font-size:14px}.card{--r:0deg!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* Flower garden */
+body {
+  background:
+    radial-gradient(ellipse 85% 37% at 0% 100%, #a9d78b 98%, transparent 100%),
+    radial-gradient(ellipse 85% 44% at 100% 100%, #c4e6a7 98%, transparent 100%),
+    radial-gradient(ellipse at 18% 12%, #fff8d9, transparent 32%),
+    linear-gradient(#c2ecff, #effaff 70%, #d9efbf);
+  background-attachment: fixed;
+}
+
+.hero {
+  background: transparent;
+  color: #253150;
+}
+
+.hero .wave {
+  display: none;
+}
+
+.garden-flowers {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 0 1vw;
+  pointer-events: none;
+  font-size: clamp(1.6rem, 4vw, 3.2rem);
+}
+
+.garden-flowers span {
+  display: block;
+  transform-origin: bottom center;
+  animation: garden-sway 4s ease-in-out infinite alternate;
+}
+
+.garden-flowers span:last-child {
+  animation-delay: -2s;
+}
+
+@keyframes garden-sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+@media (max-width: 600px) {
+  .garden-flowers span {
+    font-size: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-flowers span {
+    animation: none;
+  }
+}
+
+.garden-story {
+  max-width: 660px;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 5vw, 2.75rem);
+  border: 2px solid #253150;
+  border-radius: 1.5rem;
+  box-shadow: 5px 6px 0 #253150;
+  background: #fff8e7;
+  color: #253150;
+}
+
+.garden-story h2 {
+  font: 700 clamp(2rem, 5vw, 3rem)/1.08 Georgia, serif;
+}
+
+.garden-story summary {
+  width: fit-content;
+  padding: .55rem .85rem;
+  border: 2px solid #253150;
+  border-radius: .75rem;
+  background: #ffd76f;
+  color: #253150;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.garden-story summary:hover {
+  background: #ffbfd2;
+}
 </style>
 </head>
 <body>
@@ -266,7 +353,28 @@ a.doc:hover{background:var(--gold);color:var(--edge);transform:translateY(-2px) 
 </div><svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C120 80 240 0 360 40 S600 80 720 40 960 0 1080 40 1320 80 1440 40 V80 H0Z" fill="var(--bg)"/></svg></header>
 
 <main>
-<section class="band" id="academics"><div class="wrap">
+<div class="garden-flowers" aria-hidden="true">
+  <span>🌷🌼</span>
+  <span>🌸🌻</span>
+</div>
+
+<section class="band" aria-labelledby="little-doctor-title">
+  <article class="garden-story">
+    <h2 id="little-doctor-title">From the Flagpole to the Front Gate</h2>
+    <p>I held out my hand for a high five. Some younger kids thought I was a teacher!</p>
+
+    <details>
+      <summary>Read my story</summary>
+
+      <p>On the last Monday of each month, I was on duty with my school’s Little Doctor team at the flag ceremony. If a student felt unwell, we helped them get to the teachers’ room while our school health room was still being built.</p>
+
+      <p>Every Monday, I also greeted students at the school gate and checked their uniforms. I’d hold out my hand for a high five, and some younger kids would take it for a <em>salim</em>, a respectful greeting. A few thought I was a teacher. Maybe it was the height!</p>
+
+      <p>Some kids liked a cheerful hello, others preferred a quiet one, and some turned their <em>salim</em> into a little joke. Those mornings taught me how to meet each person in their own way.</p>
+    </details>
+  </article>
+</section>
+   <section class="band" id="academics"><div class="wrap">
   <div class="head"><div><h2>Academics</h2><p>Each report card reflects the small, consistent steps she takes as she learns—with perseverance, patience, and a willingness to keep trying.</p></div></div>
   <div id="acad"></div>
 </div></section>
